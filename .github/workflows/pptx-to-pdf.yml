@@ -1,0 +1,33 @@
+name: Render presentations to PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "presentations/*.pptx"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install LibreOffice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libreoffice-impress fonts-liberation fonts-dejavu
+
+      - name: Convert pptx to pdf
+        run: soffice --headless --convert-to pdf --outdir presentations presentations/*.pptx
+
+      - name: Commit updated PDFs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add presentations/*.pdf
+          git diff --cached --quiet || git commit -m "Render presentation PDFs [skip ci]"
+          git push
