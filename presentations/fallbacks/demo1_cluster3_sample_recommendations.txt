@@ -1,0 +1,6 @@
+user [{'id': 1, 'n': 10}]
+{'movie_id': 2571, 'title': 'Matrix, The', 'year': 1999, 'score': 80.27809787319586, 'rank': 1}
+{'movie_id': 4993, 'title': 'Lord of the Rings: The Fellowship of the Ring, The', 'year': 2001, 'score': 80.04351995111793, 'rank': 2}
+{'movie_id': 8961, 'title': 'Incredibles, The', 'year': 2004, 'score': 80.04351995111793, 'rank': 3}
+{'movie_id': 7153, 'title': 'Lord of the Rings: The Return of the King, The', 'year': 2003, 'score': 77.18596894763738, 'rank': 4}
+{'movie_id': 1196, 'title': 'Star Wars: Episode V - The Empire Strikes Back', 'year': 1980, 'score': 77.05918323335167, 'rank': 5}

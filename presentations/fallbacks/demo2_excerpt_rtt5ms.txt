@@ -1,0 +1,19 @@
+# Demo 2 excerpt: 3 nodes, rtt=5ms, from demo2_barrier_breakdown.txt (one box, emulated RTT)
+# trace columns are averaged over the same origins as wall_ms; local_ms is wall minus traced fan-outs (incl. chain span)
+        nodes=3 rtt=5ms (airports=2000 routes=12000)
+        query                    wall_ms  fanouts   adjRPC   hydr   scan    agg fanout_ms  local_ms  strag_ms   adj_KB remote
+        1hop_filtered              15.11        4        1      2      1      0     14.77      0.33      5.56      1.1    2.7
+        1hop_filtered+chain        14.95        0        1      2      1      0     14.63      0.32      5.55      1.1    2.7
+        1hop_filtered+oneway       14.87        0        1      2      1      0     14.57      0.29      5.52      1.1    2.7
+        2hop_anon                  17.41        5        2      1      2      0     17.21      0.20      3.88      1.2    3.2
+        2hop_anon+chain            19.32        1        0      1      2      0     19.17      0.16      1.32      4.8    3.0
+        2hop_anon+oneway           19.40        5        0      1      2      0     19.22      0.18      1.33      5.7    3.0
+        3hop_anon                  23.24        6        3      1      2      0     22.77      0.47      6.91      6.8    4.2
+        3hop_anon+chain            25.60        1        0      1      2      0     25.43      0.17      1.32     22.1    3.1
+        3hop_anon+oneway           21.60       13        0      1      2      0     21.40      0.20      1.31     24.9    3.1
+        3hop_anon_all_ends         21.65        5        3      1      1      0     20.19      1.46      8.02     29.4    3.7
+        3hop_anon_all_ends+chain     21.31        1        0      1      1      0     20.84      0.47      1.09     22.1    2.2
+        3hop_anon_all_ends+oneway     17.46       10        0      1      1      0     16.92      0.53      1.07     24.9    2.2
+        4hop_anon_all_ends         31.59        6        4      1      1      0     26.15      5.44     10.23     93.0    4.7
+        4hop_anon_all_ends+chain     29.22        1        0      1      1      0     27.93      1.29      1.10     79.6    2.2
+        4hop_anon_all_ends+oneway     22.05       26        0      1      1      0     20.52      1.53      1.09     87.8    2.2

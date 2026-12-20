@@ -1,0 +1,86 @@
+=== RUN   TestChainExpansionMatchesHopByHop
+    chain_expansion_test.go:211: 3hop_pinned_end: one-way coordinatorMessages=10 peerCalls=5 edgesRead=52
+    chain_expansion_test.go:212: 3hop_pinned_end: rows=1 baseline adjacencyRPC=3 chain: chains=1 adjacencyRPC=0 peerCalls=5 coordinatorRPC=1 edgesRead=72
+    chain_expansion_test.go:211: 3hop_all_ends: one-way coordinatorMessages=10 peerCalls=5 edgesRead=52
+    chain_expansion_test.go:212: 3hop_all_ends: rows=12 baseline adjacencyRPC=3 chain: chains=1 adjacencyRPC=0 peerCalls=5 coordinatorRPC=1 edgesRead=72
+    chain_expansion_test.go:211: 2hop_hub_midpoint: one-way coordinatorMessages=4 peerCalls=1 edgesRead=7
+    chain_expansion_test.go:212: 2hop_hub_midpoint: rows=3 baseline adjacencyRPC=2 chain: chains=1 adjacencyRPC=0 peerCalls=1 coordinatorRPC=1 edgesRead=7
+    chain_expansion_test.go:211: 2hop_mixed_direction: one-way coordinatorMessages=5 peerCalls=2 edgesRead=8
+    chain_expansion_test.go:212: 2hop_mixed_direction: rows=4 baseline adjacencyRPC=2 chain: chains=1 adjacencyRPC=0 peerCalls=2 coordinatorRPC=1 edgesRead=8
+    chain_expansion_test.go:211: 2hop_any_type: one-way coordinatorMessages=5 peerCalls=2 edgesRead=30
+    chain_expansion_test.go:212: 2hop_any_type: rows=9 baseline adjacencyRPC=2 chain: chains=1 adjacencyRPC=0 peerCalls=2 coordinatorRPC=1 edgesRead=30
+    chain_expansion_test.go:211: 3hop_label_end: one-way coordinatorMessages=10 peerCalls=5 edgesRead=52
+    chain_expansion_test.go:212: 3hop_label_end: rows=5 baseline adjacencyRPC=3 chain: chains=1 adjacencyRPC=0 peerCalls=5 coordinatorRPC=1 edgesRead=72
+    chain_expansion_test.go:211: named_path_same_type: one-way coordinatorMessages=10 peerCalls=5 edgesRead=52
+    chain_expansion_test.go:212: named_path_same_type: rows=62 baseline adjacencyRPC=3 chain: chains=1 adjacencyRPC=0 peerCalls=5 coordinatorRPC=1 edgesRead=72
+    chain_expansion_test.go:211: named_path_pinned_end: one-way coordinatorMessages=4 peerCalls=1 edgesRead=20
+    chain_expansion_test.go:212: named_path_pinned_end: rows=2 baseline adjacencyRPC=2 chain: chains=1 adjacencyRPC=0 peerCalls=1 coordinatorRPC=1 edgesRead=20
+    chain_expansion_test.go:211: named_path_mixed_incoming: one-way coordinatorMessages=5 peerCalls=2 edgesRead=8
+    chain_expansion_test.go:212: named_path_mixed_incoming: rows=4 baseline adjacencyRPC=2 chain: chains=1 adjacencyRPC=0 peerCalls=2 coordinatorRPC=1 edgesRead=8
+    chain_expansion_test.go:211: named_path_hub_midpoint: one-way coordinatorMessages=4 peerCalls=1 edgesRead=7
+    chain_expansion_test.go:212: named_path_hub_midpoint: rows=3 baseline adjacencyRPC=2 chain: chains=1 adjacencyRPC=0 peerCalls=1 coordinatorRPC=1 edgesRead=7
+    chain_expansion_test.go:211: relationship_variables_disjoint: one-way coordinatorMessages=4 peerCalls=1 edgesRead=8
+    chain_expansion_test.go:212: relationship_variables_disjoint: rows=4 baseline adjacencyRPC=2 chain: chains=1 adjacencyRPC=0 peerCalls=1 coordinatorRPC=1 edgesRead=8
+    chain_expansion_test.go:211: relationship_variables_same_type: one-way coordinatorMessages=10 peerCalls=5 edgesRead=52
+    chain_expansion_test.go:212: relationship_variables_same_type: rows=62 baseline adjacencyRPC=3 chain: chains=1 adjacencyRPC=0 peerCalls=5 coordinatorRPC=1 edgesRead=72
+    chain_expansion_test.go:211: intermediate_variable: one-way coordinatorMessages=10 peerCalls=5 edgesRead=28
+    chain_expansion_test.go:212: intermediate_variable: rows=16 baseline adjacencyRPC=3 chain: chains=1 adjacencyRPC=0 peerCalls=5 coordinatorRPC=1 edgesRead=33
+    chain_expansion_test.go:211: named_path_with_everything: one-way coordinatorMessages=4 peerCalls=1 edgesRead=20
+    chain_expansion_test.go:212: named_path_with_everything: rows=16 baseline adjacencyRPC=2 chain: chains=1 adjacencyRPC=0 peerCalls=1 coordinatorRPC=1 edgesRead=20
+    chain_expansion_test.go:211: bound_mid_fallback: one-way coordinatorMessages=4 peerCalls=1 edgesRead=20
+    chain_expansion_test.go:212: bound_mid_fallback: rows=16 baseline adjacencyRPC=2 chain: chains=1 adjacencyRPC=0 peerCalls=1 coordinatorRPC=1 edgesRead=20
+    chain_expansion_test.go:211: intermediate_property_count: one-way coordinatorMessages=4 peerCalls=1 edgesRead=8
+    chain_expansion_test.go:212: intermediate_property_count: rows=4 baseline adjacencyRPC=2 chain: chains=1 adjacencyRPC=0 peerCalls=1 coordinatorRPC=1 edgesRead=8
+    chain_expansion_test.go:211: intermediate_property_parameter: one-way coordinatorMessages=7 peerCalls=3 edgesRead=10
+    chain_expansion_test.go:212: intermediate_property_parameter: rows=2 baseline adjacencyRPC=3 chain: chains=1 adjacencyRPC=0 peerCalls=3 coordinatorRPC=1 edgesRead=10
+    chain_expansion_test.go:211: edge_property_count: one-way coordinatorMessages=6 peerCalls=2 edgesRead=20
+    chain_expansion_test.go:212: edge_property_count: rows=7 baseline adjacencyRPC=3 chain: chains=1 adjacencyRPC=0 peerCalls=2 coordinatorRPC=1 edgesRead=20
+    chain_expansion_test.go:211: edge_property_string: one-way coordinatorMessages=4 peerCalls=1 edgesRead=8
+    chain_expansion_test.go:212: edge_property_string: rows=4 baseline adjacencyRPC=2 chain: chains=1 adjacencyRPC=0 peerCalls=1 coordinatorRPC=1 edgesRead=8
+    chain_expansion_test.go:211: edge_property_numeric_equivalence: one-way coordinatorMessages=4 peerCalls=1 edgesRead=12
+    chain_expansion_test.go:212: edge_property_numeric_equivalence: rows=6 baseline adjacencyRPC=2 chain: chains=1 adjacencyRPC=0 peerCalls=1 coordinatorRPC=1 edgesRead=12
+    chain_expansion_test.go:211: edge_property_no_match: one-way coordinatorMessages=2 peerCalls=0 edgesRead=4
+    chain_expansion_test.go:212: edge_property_no_match: rows=0 baseline adjacencyRPC=1 chain: chains=1 adjacencyRPC=0 peerCalls=0 coordinatorRPC=1 edgesRead=4
+    chain_expansion_test.go:211: named_path_with_properties: one-way coordinatorMessages=4 peerCalls=1 edgesRead=8
+    chain_expansion_test.go:212: named_path_with_properties: rows=4 baseline adjacencyRPC=2 chain: chains=1 adjacencyRPC=0 peerCalls=1 coordinatorRPC=1 edgesRead=8
+    chain_expansion_test.go:211: relationship_variables_with_properties: one-way coordinatorMessages=5 peerCalls=2 edgesRead=20
+    chain_expansion_test.go:212: relationship_variables_with_properties: rows=8 baseline adjacencyRPC=3 chain: chains=1 adjacencyRPC=0 peerCalls=2 coordinatorRPC=1 edgesRead=20
+    chain_expansion_test.go:211: incoming_edge_property_fallback: one-way coordinatorMessages=0 peerCalls=0 edgesRead=0
+    chain_expansion_test.go:212: incoming_edge_property_fallback: rows=3 baseline adjacencyRPC=2 chain: chains=0 adjacencyRPC=2 peerCalls=0 coordinatorRPC=0 edgesRead=0
+    chain_expansion_test.go:211: bound_property_fallback: one-way coordinatorMessages=0 peerCalls=0 edgesRead=0
+    chain_expansion_test.go:212: bound_property_fallback: rows=4 baseline adjacencyRPC=2 chain: chains=0 adjacencyRPC=2 peerCalls=0 coordinatorRPC=0 edgesRead=0
+    chain_expansion_test.go:211: variable_length_path: one-way coordinatorMessages=10 peerCalls=5 edgesRead=52
+    chain_expansion_test.go:212: variable_length_path: rows=78 baseline adjacencyRPC=3 chain: chains=1 adjacencyRPC=0 peerCalls=5 coordinatorRPC=1 edgesRead=72
+    chain_expansion_test.go:211: variable_length_count: one-way coordinatorMessages=19 peerCalls=11 edgesRead=100
+    chain_expansion_test.go:212: variable_length_count: rows=5 baseline adjacencyRPC=4 chain: chains=1 adjacencyRPC=0 peerCalls=17 coordinatorRPC=1 edgesRead=240
+    chain_expansion_test.go:211: variable_length_incoming: one-way coordinatorMessages=11 peerCalls=6 edgesRead=52
+    chain_expansion_test.go:212: variable_length_incoming: rows=82 baseline adjacencyRPC=3 chain: chains=1 adjacencyRPC=0 peerCalls=6 coordinatorRPC=1 edgesRead=76
+    chain_expansion_test.go:211: variable_length_edge_property: one-way coordinatorMessages=12 peerCalls=5 edgesRead=40
+    chain_expansion_test.go:212: variable_length_edge_property: rows=8 baseline adjacencyRPC=4 chain: chains=1 adjacencyRPC=0 peerCalls=5 coordinatorRPC=1 edgesRead=56
+    chain_expansion_test.go:211: variable_length_any_type: one-way coordinatorMessages=14 peerCalls=8 edgesRead=75
+    chain_expansion_test.go:212: variable_length_any_type: rows=7 baseline adjacencyRPC=3 chain: chains=1 adjacencyRPC=0 peerCalls=8 coordinatorRPC=1 edgesRead=130
+    chain_expansion_test.go:211: variable_length_pinned_end: one-way coordinatorMessages=31 peerCalls=19 edgesRead=164
+    chain_expansion_test.go:212: variable_length_pinned_end: rows=12 baseline adjacencyRPC=5 chain: chains=1 adjacencyRPC=0 peerCalls=52 coordinatorRPC=1 edgesRead=768
+    chain_expansion_test.go:211: reach_unbounded_count: one-way coordinatorMessages=10 peerCalls=8 edgesRead=8
+    chain_expansion_test.go:212: reach_unbounded_count: rows=8 baseline adjacencyRPC=9 chain: chains=0 adjacencyRPC=9 peerCalls=0 coordinatorRPC=0 edgesRead=0
+    chain_expansion_test.go:211: reach_open_ended_path: one-way coordinatorMessages=10 peerCalls=8 edgesRead=8
+    chain_expansion_test.go:212: reach_open_ended_path: rows=6 baseline adjacencyRPC=9 chain: chains=0 adjacencyRPC=9 peerCalls=0 coordinatorRPC=0 edgesRead=0
+    chain_expansion_test.go:211: reach_open_ended_min_one: one-way coordinatorMessages=10 peerCalls=8 edgesRead=8
+    chain_expansion_test.go:212: reach_open_ended_min_one: rows=1 baseline adjacencyRPC=9 chain: chains=0 adjacencyRPC=9 peerCalls=0 coordinatorRPC=0 edgesRead=0
+    chain_expansion_test.go:211: reach_incoming: one-way coordinatorMessages=10 peerCalls=8 edgesRead=8
+    chain_expansion_test.go:212: reach_incoming: rows=7 baseline adjacencyRPC=9 chain: chains=0 adjacencyRPC=9 peerCalls=0 coordinatorRPC=0 edgesRead=0
+    chain_expansion_test.go:211: reach_edge_property: one-way coordinatorMessages=3 peerCalls=1 edgesRead=2
+    chain_expansion_test.go:212: reach_edge_property: rows=1 baseline adjacencyRPC=9 chain: chains=0 adjacencyRPC=9 peerCalls=0 coordinatorRPC=0 edgesRead=0
+    chain_expansion_test.go:211: reach_pinned_end: one-way coordinatorMessages=10 peerCalls=8 edgesRead=8
+    chain_expansion_test.go:212: reach_pinned_end: rows=1 baseline adjacencyRPC=9 chain: chains=0 adjacencyRPC=9 peerCalls=0 coordinatorRPC=0 edgesRead=0
+    chain_expansion_test.go:211: reach_unreachable_end_no_match: one-way coordinatorMessages=10 peerCalls=8 edgesRead=8
+    chain_expansion_test.go:212: reach_unreachable_end_no_match: rows=0 baseline adjacencyRPC=9 chain: chains=0 adjacencyRPC=9 peerCalls=0 coordinatorRPC=0 edgesRead=0
+    chain_expansion_test.go:211: variable_length_relationship_list_fallback: one-way coordinatorMessages=0 peerCalls=0 edgesRead=0
+    chain_expansion_test.go:212: variable_length_relationship_list_fallback: rows=2 baseline adjacencyRPC=3 chain: chains=0 adjacencyRPC=3 peerCalls=0 coordinatorRPC=0 edgesRead=0
+    chain_expansion_test.go:211: shortest_path_fallback: one-way coordinatorMessages=0 peerCalls=0 edgesRead=0
+    chain_expansion_test.go:212: shortest_path_fallback: rows=1 baseline adjacencyRPC=4 chain: chains=0 adjacencyRPC=4 peerCalls=0 coordinatorRPC=0 edgesRead=0
+    chain_expansion_test.go:211: edge_bound_fallback: one-way coordinatorMessages=4 peerCalls=1 edgesRead=20
+    chain_expansion_test.go:212: edge_bound_fallback: rows=1 baseline adjacencyRPC=2 chain: chains=1 adjacencyRPC=0 peerCalls=1 coordinatorRPC=1 edgesRead=20
+--- PASS: TestChainExpansionMatchesHopByHop (4.20s)
+PASS
+ok  	github.com/spaceqraft/veg/cmd/vitaledge	5.243s

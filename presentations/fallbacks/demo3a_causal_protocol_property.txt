@@ -1,0 +1,313 @@
+=== RUN   TestCausalProtocolProperties
+2026/12/19 14:46:47 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:47 promotion monitor leader: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:47 promotion monitor replica: group group: leader leader unreachable but promotion blocked: no_peer_reachable
+2026/12/19 14:46:47 promotion monitor replica2: group group: leader leader unreachable but promotion blocked: no_peer_reachable
+2026/12/19 14:46:47 promotion monitor replica2: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:47 promotion monitor replica: group group: leader leader unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 presuming abort of prepared operation "op-6" on promoted partition 1
+2026/12/19 14:46:47 rolled back commit of operation "op-16" that never reached the replication log
+2026/12/19 14:46:47 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:47 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:47 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:47 promotion monitor leader: group group: leader replica2 unreachable but promotion blocked: topology_in_flux
+2026/12/19 14:46:47 promotion monitor replica: group group: leader replica2 unreachable but promotion blocked: topology_in_flux
+2026/12/19 14:46:47 promotion monitor leader: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:47 promotion monitor replica: group group: leader replica2 unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 rolled back commit of operation "op-9" that never reached the replication log
+2026/12/19 14:46:47 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:47 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:47 promotion monitor leader: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:47 rolled back commit of operation "op-5" that never reached the replication log
+2026/12/19 14:46:47 promotion monitor replica: group group: leader leader unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 promotion monitor replica2: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:47 promotion monitor leader: group group: leader replica2 unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 promotion monitor replica: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:47 promotion monitor leader: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:47 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:47 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:47 promotion monitor leader: group group: leader replica2 unreachable but promotion blocked: leader_reachable_by_peer
+2026/12/19 14:46:47 promotion monitor replica: group group: leader replica2 unreachable but promotion blocked: leader_reachable_by_peer
+2026/12/19 14:46:47 promotion monitor leader: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:47 promotion monitor replica: group group: leader replica2 unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 rolled back unreplicated commit of operation "op-2" on promotion
+2026/12/19 14:46:47 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:47 promotion monitor leader: group group: leader replica unreachable but promotion blocked: topology_in_flux
+2026/12/19 14:46:47 promotion monitor replica2: group group: leader replica unreachable but promotion blocked: topology_in_flux
+2026/12/19 14:46:47 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:47 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 promotion monitor leader: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:47 promotion monitor replica: group group: leader leader unreachable but promotion blocked: topology_in_flux
+2026/12/19 14:46:47 promotion monitor replica2: group group: leader leader unreachable but promotion blocked: topology_in_flux
+2026/12/19 14:46:47 promotion monitor replica: group group: caught partition 1 up from replica2 (position 0 to 1)
+2026/12/19 14:46:47 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:47 promotion monitor replica2: group group: leader leader unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:47 promotion monitor leader: group group: leader replica2 unreachable but promotion blocked: no_peer_reachable
+2026/12/19 14:46:47 promotion monitor replica: group group: leader replica2 unreachable but promotion blocked: no_peer_reachable
+2026/12/19 14:46:47 promotion monitor leader: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:47 promotion monitor replica: group group: leader replica2 unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:47 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:47 promotion monitor leader: group group: leader replica unreachable but promotion blocked: no_peer_reachable
+2026/12/19 14:46:47 promotion monitor replica2: group group: leader replica unreachable but promotion blocked: no_peer_reachable
+2026/12/19 14:46:47 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:47 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:47 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:47 rolled back commit of operation "op-6" that never reached the replication log
+2026/12/19 14:46:47 rolled back commit of operation "op-7" that never reached the replication log
+2026/12/19 14:46:47 promotion monitor leader: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:47 promotion monitor replica: group group: leader leader unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 promotion monitor replica2: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:47 promotion monitor leader: group group: leader replica2 unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 promotion monitor replica: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:47 rolled back commit of operation "op-6" that never reached the replication log
+2026/12/19 14:46:47 promotion monitor leader: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:47 rolled back commit of operation "op-11" that never reached the replication log
+2026/12/19 14:46:47 rolled back commit of operation "op-12" that never reached the replication log
+2026/12/19 14:46:47 promotion monitor replica: group group: leader leader unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 promotion monitor replica2: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:47 promotion monitor leader: group group: leader replica2 unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 promotion monitor replica: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:47 promotion monitor leader: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:47 promotion monitor replica: group group: leader leader unreachable but promotion blocked: catch_up_failed
+2026/12/19 14:46:47 promotion monitor replica: group group: catch-up from replica2 failed: partition 2: catch-up failed
+2026/12/19 14:46:47 promotion monitor replica: group group: caught partition 2 up from replica2 (position 1 to 2)
+2026/12/19 14:46:47 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:47 promotion monitor replica: group group: leader leader unreachable but promotion blocked: leader_reachable_by_peer
+2026/12/19 14:46:47 promotion monitor replica2: group group: leader leader unreachable but promotion blocked: leader_reachable_by_peer
+2026/12/19 14:46:47 promotion monitor replica: group group: leader leader unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 promotion monitor replica2: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:47 promotion monitor leader: group group: leader replica2 unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 promotion monitor replica: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:47 promotion monitor leader: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:47 rolled back commit of operation "op-16" that never reached the replication log
+2026/12/19 14:46:47 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:47 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:47 promotion monitor leader: group group: leader replica2 unreachable but promotion blocked: topology_in_flux
+2026/12/19 14:46:47 promotion monitor replica: group group: leader replica2 unreachable but promotion blocked: topology_in_flux
+2026/12/19 14:46:47 promotion monitor leader: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:47 promotion monitor replica: group group: leader replica2 unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:47 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:47 promotion monitor leader: group group: leader replica2 unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 promotion monitor replica: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:47 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:47 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:47 promotion monitor leader: group group: leader replica unreachable but promotion blocked: no_peer_reachable
+2026/12/19 14:46:47 promotion monitor replica2: group group: leader replica unreachable but promotion blocked: no_peer_reachable
+2026/12/19 14:46:47 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:47 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 promotion monitor leader: group group: leader replica2 unreachable but promotion blocked: no_peer_reachable
+2026/12/19 14:46:47 promotion monitor replica: group group: leader replica2 unreachable but promotion blocked: no_peer_reachable
+2026/12/19 14:46:47 promotion monitor leader: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:47 promotion monitor replica: group group: leader replica2 unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:47 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:47 promotion monitor leader: group group: leader replica2 unreachable but promotion blocked: no_peer_reachable
+2026/12/19 14:46:47 promotion monitor replica: group group: leader replica2 unreachable but promotion blocked: no_peer_reachable
+2026/12/19 14:46:47 promotion monitor leader: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:47 promotion monitor replica: group group: leader replica2 unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 promotion monitor replica: group group: leader leader unreachable but promotion blocked: no_peer_reachable
+2026/12/19 14:46:47 promotion monitor replica2: group group: leader leader unreachable but promotion blocked: no_peer_reachable
+2026/12/19 14:46:47 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:47 promotion monitor replica: group group: leader leader unreachable but promotion blocked: topology_in_flux
+2026/12/19 14:46:47 promotion monitor replica2: group group: leader leader unreachable but promotion blocked: topology_in_flux
+2026/12/19 14:46:47 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:47 promotion monitor replica2: group group: leader leader unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 promotion monitor replica: group group: leader leader unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 promotion monitor replica2: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:47 promotion monitor leader: group group: leader replica2 unreachable but promotion blocked: no_peer_reachable
+2026/12/19 14:46:47 promotion monitor replica: group group: leader replica2 unreachable but promotion blocked: no_peer_reachable
+2026/12/19 14:46:47 promotion monitor replica: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:47 promotion monitor leader: group group: leader replica2 unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:47 promotion monitor leader: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica unreachable but promotion blocked: no_peer_reachable
+2026/12/19 14:46:48 promotion monitor replica2: group group: leader replica unreachable but promotion blocked: no_peer_reachable
+2026/12/19 14:46:48 promotion monitor replica2: group group: leader replica unreachable but promotion blocked: catch_up_failed
+2026/12/19 14:46:48 promotion monitor replica2: group group: catch-up from leader failed: partition 1: catch-up failed
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica unreachable but promotion blocked: catch_up_failed
+2026/12/19 14:46:48 promotion monitor leader: group group: catch-up from replica2 failed: partition 2: catch-up failed
+2026/12/19 14:46:48 promotion monitor replica2: group group: catch-up from leader failed: partition 1: catch-up failed
+2026/12/19 14:46:48 promotion monitor leader: group group: catch-up from replica2 failed: partition 2: catch-up failed
+2026/12/19 14:46:48 promotion monitor replica2: group group: catch-up from leader failed: partition 1: catch-up failed
+2026/12/19 14:46:48 promotion monitor leader: group group: catch-up from replica2 failed: partition 2: catch-up failed
+2026/12/19 14:46:48 promotion monitor replica2: group group: caught partition 1 up from leader (position 1 to 2)
+2026/12/19 14:46:48 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 rolled back commit of operation "op-12" that never reached the replication log
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:48 promotion monitor leader: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:48 rolled back unreplicated commit of operation "op-4" on promotion
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 rolled back commit of operation "op-2" that never reached the replication log
+2026/12/19 14:46:48 rolled back commit of operation "op-3" that never reached the replication log
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 rolled back commit of operation "op-11" that never reached the replication log
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica unreachable but promotion blocked: topology_in_flux
+2026/12/19 14:46:48 promotion monitor replica2: group group: leader replica unreachable but promotion blocked: topology_in_flux
+2026/12/19 14:46:48 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 presuming abort of prepared operation "op-13" on promoted partition 1
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica2 unreachable but promotion blocked: topology_in_flux
+2026/12/19 14:46:48 promotion monitor replica: group group: leader replica2 unreachable but promotion blocked: topology_in_flux
+2026/12/19 14:46:48 promotion monitor leader: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:48 promotion monitor replica: group group: leader replica2 unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor leader: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:48 promotion monitor replica: group group: leader leader unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor replica2: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 rolled back commit of operation "op-4" that never reached the replication log
+2026/12/19 14:46:48 promotion monitor replica: group group: leader leader unreachable but promotion blocked: leader_reachable_by_peer
+2026/12/19 14:46:48 promotion monitor replica2: group group: leader leader unreachable but promotion blocked: leader_reachable_by_peer
+2026/12/19 14:46:48 promotion monitor replica: group group: leader leader unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor replica2: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor leader: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:48 promotion monitor replica: group group: leader leader unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor replica2: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:48 promotion monitor leader: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:48 rolled back unreplicated commit of operation "op-2" on promotion
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 rolled back commit of operation "op-6" that never reached the replication log
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:48 promotion monitor leader: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor replica: group group: leader leader unreachable but promotion blocked: leader_reachable_by_peer
+2026/12/19 14:46:48 promotion monitor replica2: group group: leader leader unreachable but promotion blocked: leader_reachable_by_peer
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor leader: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:48 promotion monitor leader: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:48 promotion monitor replica: group group: leader leader unreachable but promotion blocked: no_peer_reachable
+2026/12/19 14:46:48 promotion monitor replica2: group group: leader leader unreachable but promotion blocked: no_peer_reachable
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica unreachable but promotion blocked: no_peer_reachable
+2026/12/19 14:46:48 promotion monitor replica2: group group: leader replica unreachable but promotion blocked: no_peer_reachable
+2026/12/19 14:46:48 promotion monitor replica2: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor leader: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:48 promotion monitor replica: group group: leader leader unreachable but promotion blocked: leader_reachable_by_peer
+2026/12/19 14:46:48 promotion monitor replica2: group group: leader leader unreachable but promotion blocked: leader_reachable_by_peer
+2026/12/19 14:46:48 promotion monitor replica: group group: leader leader unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor replica2: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica2 unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:48 promotion monitor leader: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:48 promotion monitor replica: group group: leader leader unreachable but promotion blocked: leader_reachable_by_peer
+2026/12/19 14:46:48 promotion monitor replica2: group group: leader leader unreachable but promotion blocked: leader_reachable_by_peer
+2026/12/19 14:46:48 promotion monitor replica: group group: leader leader unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor replica2: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica2 unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:48 promotion monitor leader: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:48 promotion monitor leader: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:48 promotion monitor leader: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica unreachable but promotion blocked: no_peer_reachable
+2026/12/19 14:46:48 promotion monitor replica2: group group: leader replica unreachable but promotion blocked: no_peer_reachable
+2026/12/19 14:46:48 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor leader: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:48 promotion monitor leader: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:48 rolled back commit of operation "op-3" that never reached the replication log
+2026/12/19 14:46:48 rolled back commit of operation "op-8" that never reached the replication log
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica unreachable but promotion blocked: no_peer_reachable
+2026/12/19 14:46:48 promotion monitor replica2: group group: leader replica unreachable but promotion blocked: no_peer_reachable
+2026/12/19 14:46:48 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica2 unreachable but promotion blocked: topology_in_flux
+2026/12/19 14:46:48 promotion monitor replica: group group: leader replica2 unreachable but promotion blocked: topology_in_flux
+2026/12/19 14:46:48 promotion monitor leader: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:48 promotion monitor replica: group group: leader replica2 unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 rolled back commit of operation "op-7" that never reached the replication log
+2026/12/19 14:46:48 rolled back commit of operation "op-18" that never reached the replication log
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica2 unreachable but promotion blocked: topology_in_flux
+2026/12/19 14:46:48 promotion monitor replica: group group: leader replica2 unreachable but promotion blocked: topology_in_flux
+2026/12/19 14:46:48 promotion monitor leader: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:48 promotion monitor replica: group group: leader replica2 unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 presuming abort of prepared operation "op-5" on promoted partition 1
+2026/12/19 14:46:48 promotion monitor replica: group group: leader leader unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor replica2: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica2 unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:48 promotion monitor leader: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:48 presuming abort of prepared operation "op-10" on promoted partition 1
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:48 promotion monitor leader: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica unreachable but promotion blocked: no_peer_reachable
+2026/12/19 14:46:48 promotion monitor replica2: group group: leader replica unreachable but promotion blocked: no_peer_reachable
+2026/12/19 14:46:48 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica2 unreachable but promotion blocked: leader_reachable_by_peer
+2026/12/19 14:46:48 promotion monitor replica: group group: leader replica2 unreachable but promotion blocked: leader_reachable_by_peer
+2026/12/19 14:46:48 promotion monitor leader: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:48 promotion monitor replica: group group: leader replica2 unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor replica: promoted self to lead group group after leader leader was unreachable
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica unreachable but promotion blocked: peer_ahead
+2026/12/19 14:46:48 promotion monitor replica2: promoted self to lead group group after leader replica was unreachable
+2026/12/19 14:46:48 rolled back commit of operation "op-5" that never reached the replication log
+2026/12/19 14:46:48 promotion monitor leader: group group: leader replica2 unreachable but promotion blocked: leader_reachable_by_peer
+2026/12/19 14:46:48 promotion monitor replica: group group: leader replica2 unreachable but promotion blocked: leader_reachable_by_peer
+2026/12/19 14:46:48 promotion monitor leader: promoted self to lead group group after leader replica2 was unreachable
+2026/12/19 14:46:48 promotion monitor replica: group group: leader replica2 unreachable but promotion blocked: peer_ahead
+    causal_protocol_property_test.go:1517: [rapid] OK, passed 100 tests (1.437666879s)
+--- PASS: TestCausalProtocolProperties (1.44s)
+PASS
+ok  	github.com/spaceqraft/veg/internal/distribution	1.462s
+exit 0

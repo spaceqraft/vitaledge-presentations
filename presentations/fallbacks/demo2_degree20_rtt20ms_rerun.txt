@@ -1,0 +1,45 @@
+=== RUN   TestBarrierBreakdown
+=== RUN   TestBarrierBreakdown/nodes=3
+    barrier_breakdown_test.go:620: 
+        nodes=3 rtt=20ms (airports=2000 routes=40000)
+        query                    wall_ms  fanouts   adjRPC   hydr   scan    agg fanout_ms  local_ms  strag_ms   adj_KB remote
+        2hop_anon                  75.40        5        2      1      2      0     74.90      0.50     20.88      3.7    3.5
+        2hop_anon+chain            83.12        1        0      1      2      0     82.83      0.29      6.86     36.6    3.3
+            chains=1 peerCalls=2 coordRPC=1 edgesRead=288
+        2hop_anon+oneway           80.52        5        0      1      2      0     80.25      0.27      6.83     37.6    3.3
+            chains=1 peerCalls=2 coordRPC=5 edgesRead=288
+            fan-in: deliveries=4 acks=0 (0%) peakInFlight=1 ledgerBusy=0.03ms
+        3hop_anon                 110.39        7        3      2      2      0    107.06      3.33     26.38     59.0    5.0
+        3hop_anon+chain           116.68        1        0      2      2      0    116.27      0.40     11.97    337.0    3.8
+            chains=1 peerCalls=8 coordRPC=1 edgesRead=3428
+        3hop_anon+oneway           97.90       14        0      2      2      0     97.51      0.39     11.86    340.4    3.8
+            chains=1 peerCalls=8 coordRPC=14 edgesRead=2724
+            fan-in: deliveries=13 acks=0 (0%) peakInFlight=2 ledgerBusy=0.22ms
+        3hop_anon_all_ends        118.11        5        3      1      1      0     86.74     31.38     29.78    477.4    4.0
+        3hop_anon_all_ends+chain     94.78        1        0      1      1      0     87.93      6.85      5.09    337.0    2.5
+            chains=1 peerCalls=8 coordRPC=1 edgesRead=3428
+        3hop_anon_all_ends+oneway     75.64       14        0      1      1      0     69.33      6.30      5.08    340.4    2.5
+            chains=1 peerCalls=8 coordRPC=14 edgesRead=2724
+            fan-in: deliveries=13 acks=0 (0%) peakInFlight=1 ledgerBusy=0.14ms
+        4hop_anon_all_ends        599.98        6        4      1      1      0    113.97    486.01     37.56   1914.7    5.0
+        4hop_anon_all_ends+chain    256.80        1        0      1      1      0    159.69     97.11      5.10   1562.6    2.5
+            chains=1 peerCalls=26 coordRPC=1 edgesRead=28748
+        4hop_anon_all_ends+oneway    175.96       41        0      1      1      0     85.58     90.38      5.09   1573.1    2.5
+            chains=1 peerCalls=26 coordRPC=41 edgesRead=12747
+            fan-in: deliveries=40 acks=0 (0%) peakInFlight=2 ledgerBusy=0.69ms
+          trace 2hop_anon (offset_ms kind dur_ms items): [0.00 scan 21.97 1] [22.00 hydrate:root 0.28 1] [22.32 adjacency 0.14 17] [22.55 bind 0.04 17] [22.61 scan 0.21 1] [22.87 adjacency 20.91 0] [43.78 bind 0.00 0]
+          trace 2hop_anon+chain (offset_ms kind dur_ms items): [0.00 scan 20.79 1] [20.82 hydrate:root 0.31 1] [21.16 chain 21.41 0] [42.59 scan 0.20 1]
+          trace 2hop_anon+oneway (offset_ms kind dur_ms items): [0.00 scan 20.70 1] [20.73 hydrate:root 0.33 1] [21.10 chain 21.66 0] [42.81 scan 0.18 1]
+          trace 3hop_anon (offset_ms kind dur_ms items): [0.00 scan 20.59 1] [20.61 hydrate:root 0.17 1] [20.81 adjacency 0.09 16] [20.97 bind 0.03 16] [21.03 adjacency 21.38 261] [43.55 bind 0.52 261] [44.18 scan 21.18 1] [66.23 adjacency 3.79 2] [70.18 hydrate:vertex 0.22 1] [70.40 bind 0.04 2]
+          trace 3hop_anon+chain (offset_ms kind dur_ms items): [0.00 scan 20.88 1] [20.91 hydrate:root 0.32 1] [21.26 chain 44.13 0] [65.41 scan 20.67 1] [86.15 hydrate:vertex 0.22 1]
+          trace 3hop_anon+oneway (offset_ms kind dur_ms items): [0.00 scan 20.61 1] [20.63 hydrate:root 0.22 1] [20.87 chain 33.27 0] [54.20 scan 20.46 1] [74.72 hydrate:vertex 0.17 1]
+          trace 3hop_anon_all_ends (offset_ms kind dur_ms items): [0.00 scan 20.71 1] [20.73 hydrate:root 0.20 1] [20.97 adjacency 0.10 16] [21.16 bind 0.04 16] [21.22 adjacency 21.11 261] [43.47 bind 0.52 261] [44.79 adjacency 24.48 2224] [80.14 bind 10.72 4273]
+          trace 3hop_anon_all_ends+chain (offset_ms kind dur_ms items): [0.00 scan 20.56 1] [20.59 hydrate:root 0.29 1] [20.91 chain 46.87 0]
+          trace 3hop_anon_all_ends+oneway (offset_ms kind dur_ms items): [0.00 scan 20.45 1] [20.48 hydrate:root 0.22 1] [20.73 chain 32.45 0]
+          trace 4hop_anon_all_ends (offset_ms kind dur_ms items): [0.00 scan 20.71 1] [20.73 hydrate:root 20.75 1] [41.52 adjacency 20.80 9] [62.41 bind 0.02 9] [62.46 adjacency 20.90 155] [84.39 bind 0.24 155] [84.79 adjacency 23.07 1506] [114.08 bind 3.66 2633] [119.23 adjacency 27.93 6088] [236.39 bind 102.01 43835]
+          trace 4hop_anon_all_ends+chain (offset_ms kind dur_ms items): [0.00 scan 20.73 1] [20.75 hydrate:root 0.28 1] [21.06 chain 84.54 0]
+          trace 4hop_anon_all_ends+oneway (offset_ms kind dur_ms items): [0.00 scan 21.00 1] [21.03 hydrate:root 0.33 1] [21.39 chain 48.33 0]
+--- PASS: TestBarrierBreakdown (27.65s)
+    --- PASS: TestBarrierBreakdown/nodes=3 (27.65s)
+PASS
+ok  	github.com/spaceqraft/veg/cmd/vitaledge	27.676s

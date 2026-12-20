@@ -1,0 +1,681 @@
+=== RUN   TestBarrierBreakdown
+=== RUN   TestBarrierBreakdown/nodes=1
+    barrier_breakdown_test.go:620: 
+        nodes=1 rtt=0s (airports=2000 routes=12000)
+        query                    wall_ms  fanouts   adjRPC   hydr   scan    agg fanout_ms  local_ms  strag_ms   adj_KB remote
+        1hop_filtered               0.70        4        1      2      1      0      0.50      0.20      0.44      1.1    0.0
+        2hop_one_stop               0.82        6        2      2      2      0      0.65      0.18      0.83      1.2    0.0
+        3hop_fixed                  1.19        6        3      1      2      0      0.85      0.34      0.63      6.8    0.0
+        2hop_anon                   1.20        5        2      1      2      0      1.08      0.12      0.68      1.2    0.0
+        3hop_anon                   0.95        6        3      1      2      0      0.63      0.32      0.61      6.8    0.0
+        3hop_anon_all_ends          1.95        5        3      1      1      0      0.76      1.19      0.85     29.3    0.0
+        4hop_anon_all_ends          8.14        6        4      1      1      0      2.39      5.75      1.22     93.0    0.0
+        4hop_edge_property          1.47        4        1      2      1      0      1.10      0.38      1.11      6.6    0.0
+        4hop_vertex_property        0.88        4        1      1      2      0      0.64      0.24      0.50      1.2    0.0
+        4hop_edge_property_path      1.62        4        1      2      1      0      1.20      0.42      1.13      6.6    0.0
+        varlen_2to3                 2.08        5        3      1      1      0      0.86      1.22      0.87     30.9    0.0
+        varlen_1to4                 8.99        6        4      1      1      0      3.19      5.80      1.38    112.4    0.0
+        varlen_2to4_edge_property     17.57        9        4      4      1      0     11.49      6.08      2.30    112.4    0.0
+        reach_lane                  0.39        3        1      1      1      0      0.31      0.08      0.08      0.1    0.0
+        reach_lane_min3             0.29        3        1      1      1      0      0.22      0.07      0.05      0.1    0.0
+        reach_lane_path             0.28        3        1      1      1      0      0.21      0.08      0.04      0.1    0.0
+        3hop_named_path             2.61        5        3      1      1      0      0.91      1.70      0.77     29.3    0.0
+        4hop_named_path             9.63        6        4      1      1      0      1.58      8.05      0.78     92.9    0.0
+        3hop_typed_all_ends         0.35        4        2      1      1      0      0.25      0.09      0.04      1.2    0.0
+        4hop_typed_all_ends         0.50        4        2      1      1      0      0.38      0.12      0.08      1.2    0.0
+        varlen_1..4_distinct        9.00        6        4      1      1      0      2.14      6.86      0.88    112.4    0.0
+        all_shortest               14.09        6        2      2      2      0     11.50      2.59      2.85     91.7    0.0
+        aggregate_only             78.11        3        0      2      1      0     64.85     13.26      0.00      0.0    0.0
+          trace 1hop_filtered (offset_ms kind dur_ms items): [0.00 scan 0.08 1] [0.08 hydrate:root 0.08 1] [0.18 adjacency 0.06 3] [0.26 hydrate:vertex 0.15 3] [0.42 bind 0.01 3]
+          trace 2hop_one_stop (offset_ms kind dur_ms items): [0.00 scan 0.06 1] [0.07 hydrate:root 0.08 1] [0.16 adjacency 0.06 3] [0.24 hydrate:vertex 0.16 3] [0.40 bind 0.01 3] [0.41 scan 0.06 1] [0.48 adjacency 0.08 0] [0.56 bind 0.00 0]
+          trace 3hop_fixed (offset_ms kind dur_ms items): [0.00 scan 0.08 1] [0.09 hydrate:root 0.09 1] [0.19 adjacency 0.06 3] [0.26 bind 0.00 3] [0.27 adjacency 0.10 17] [0.42 bind 0.02 17] [0.46 scan 0.07 1] [0.55 adjacency 0.14 0] [0.69 bind 0.00 0]
+          trace 2hop_anon (offset_ms kind dur_ms items): [0.00 scan 0.06 1] [0.07 hydrate:root 0.07 1] [0.15 adjacency 0.05 3] [0.22 bind 0.01 3] [0.23 scan 0.06 1] [0.30 adjacency 0.06 0] [0.36 bind 0.00 0]
+          trace 3hop_anon (offset_ms kind dur_ms items): [0.00 scan 0.06 1] [0.07 hydrate:root 0.08 1] [0.16 adjacency 0.06 3] [0.23 bind 0.00 3] [0.24 adjacency 0.07 12] [0.35 bind 0.02 12] [0.38 scan 0.05 1] [0.46 adjacency 0.10 0] [0.57 bind 0.00 0]
+          trace 3hop_anon_all_ends (offset_ms kind dur_ms items): [0.00 scan 0.07 1] [0.08 hydrate:root 0.10 1] [0.19 adjacency 0.06 3] [0.27 bind 0.01 3] [0.28 adjacency 0.08 12] [0.39 bind 0.02 12] [0.43 adjacency 0.20 55] [0.82 bind 0.12 65]
+          trace 4hop_anon_all_ends (offset_ms kind dur_ms items): [0.00 scan 0.15 1] [0.16 hydrate:root 0.12 1] [0.30 adjacency 0.07 4] [0.40 bind 0.01 4] [0.41 adjacency 0.11 18] [0.57 bind 0.02 18] [0.61 adjacency 0.26 79] [1.10 bind 0.13 94] [1.29 adjacency 0.73 269] [3.00 bind 1.01 500]
+          trace 4hop_edge_property (offset_ms kind dur_ms items): [0.00 scan 0.06 1] [0.07 hydrate:root 0.08 1] [0.16 adjacency 0.06 4] [0.24 hydrate:edge 0.12 4] [0.37 bind 0.01 4]
+          trace 4hop_vertex_property (offset_ms kind dur_ms items): [0.00 scan 0.06 1] [0.07 hydrate:root 0.08 1] [0.17 scan 0.19 50] [0.41 adjacency 0.06 5] [0.49 bind 0.00 5]
+          trace 4hop_edge_property_path (offset_ms kind dur_ms items): [0.00 scan 0.07 1] [0.08 hydrate:root 0.08 1] [0.18 adjacency 0.06 3] [0.25 hydrate:edge 0.10 3] [0.35 bind 0.01 3]
+          trace varlen_2to3 (offset_ms kind dur_ms items): [0.00 scan 0.07 1] [0.08 hydrate:root 0.08 1] [0.17 adjacency 0.06 3] [0.25 adjacency 0.07 12] [0.35 bind 0.02 12] [0.37 adjacency 0.18 60] [0.73 bind 0.10 65]
+          trace varlen_1to4 (offset_ms kind dur_ms items): [0.00 scan 0.13 1] [0.14 hydrate:root 0.12 1] [0.27 adjacency 0.07 3] [0.35 bind 0.01 3] [0.36 adjacency 0.08 12] [0.47 bind 0.02 12] [0.49 adjacency 0.19 60] [0.84 bind 0.10 65] [0.98 adjacency 0.69 272] [2.46 bind 0.61 354]
+          trace varlen_2to4_edge_property (offset_ms kind dur_ms items): [0.00 scan 0.11 1] [0.12 hydrate:root 0.10 1] [0.24 adjacency 0.06 3] [0.32 adjacency 0.07 12] [0.42 hydrate:edge 0.31 15] [0.74 bind 0.05 12] [0.81 adjacency 0.15 60] [1.09 hydrate:edge 0.92 55] [2.06 bind 0.12 65] [2.19 adjacency 0.48 272] [3.45 hydrate:edge 4.72 224] [8.32 bind 0.66 354]
+          trace reach_lane (offset_ms kind dur_ms items): [0.00 scan 0.08 1] [0.09 hydrate:root 0.08 1] [0.18 adjacency 0.05 0]
+          trace reach_lane_min3 (offset_ms kind dur_ms items): [0.00 scan 0.06 1] [0.07 hydrate:root 0.07 1] [0.15 adjacency 0.04 0]
+          trace reach_lane_path (offset_ms kind dur_ms items): [0.00 scan 0.06 1] [0.06 hydrate:root 0.07 1] [0.14 adjacency 0.04 0]
+          trace 3hop_named_path (offset_ms kind dur_ms items): [0.00 scan 0.08 1] [0.09 hydrate:root 0.09 1] [0.19 adjacency 0.06 3] [0.26 bind 0.01 3] [0.27 adjacency 0.08 12] [0.39 bind 0.02 12] [0.42 adjacency 0.15 55] [0.73 bind 0.13 65]
+          trace 4hop_named_path (offset_ms kind dur_ms items): [0.00 scan 0.17 1] [0.19 hydrate:root 0.12 1] [0.33 adjacency 0.07 3] [0.42 bind 0.01 3] [0.43 adjacency 0.09 12] [0.57 bind 0.02 12] [0.60 adjacency 0.16 55] [0.92 bind 0.10 65] [1.06 adjacency 0.46 224] [2.24 bind 1.52 357]
+          trace 3hop_typed_all_ends (offset_ms kind dur_ms items): [0.00 scan 0.06 1] [0.07 hydrate:root 0.07 1] [0.15 adjacency 0.05 3] [0.22 bind 0.00 3] [0.22 adjacency 0.05 0] [0.28 bind 0.00 0]
+          trace 4hop_typed_all_ends (offset_ms kind dur_ms items): [0.00 scan 0.07 1] [0.07 hydrate:root 0.08 1] [0.16 adjacency 0.05 3] [0.23 bind 0.01 3] [0.24 adjacency 0.05 0] [0.29 bind 0.00 0]
+          trace varlen_1..4_distinct (offset_ms kind dur_ms items): [0.00 scan 0.23 1] [0.24 hydrate:root 0.13 1] [0.39 adjacency 0.07 3] [0.48 bind 0.01 3] [0.49 adjacency 0.08 12] [0.64 bind 0.02 12] [0.67 adjacency 0.21 60] [1.08 bind 0.11 65] [1.21 adjacency 0.53 272] [2.44 bind 0.58 354]
+          trace all_shortest (offset_ms kind dur_ms items): [0.00 scan 0.07 1] [0.08 hydrate:root 0.08 1] [0.18 scan 0.06 1] [0.25 adjacency 0.07 8] [0.34 adjacency 0.14 45] [0.58 hydrate:vertex 0.08 1]
+          trace aggregate_only (offset_ms kind dur_ms items): [0.00 scan 6.08 2000] [7.46 hydrate:root 27.37 1024] [35.26 hydrate:root 26.83 976]
+=== RUN   TestBarrierBreakdown/nodes=3
+    barrier_breakdown_test.go:620: 
+        nodes=3 rtt=0s (airports=2000 routes=12000)
+        query                    wall_ms  fanouts   adjRPC   hydr   scan    agg fanout_ms  local_ms  strag_ms   adj_KB remote
+        1hop_filtered               1.46        4        1      2      1      0      1.18      0.27      0.49      1.1    0.0
+        1hop_filtered+chain         1.49        0        1      2      1      0      1.24      0.25      0.65      1.1    0.0
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        1hop_filtered+oneway        1.31        0        1      2      1      0      1.06      0.25      0.63      1.1    0.0
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        2hop_one_stop               2.20        6        2      2      2      0      1.92      0.28      1.03      1.2    0.0
+        2hop_one_stop+chain         3.15        1        0      1      2      0      2.96      0.18      0.32      4.8    0.0
+            chains=1 peerCalls=2 coordRPC=1 edgesRead=38
+        2hop_one_stop+oneway        2.05        4        0      1      2      0      1.82      0.22      0.36      5.7    0.0
+            chains=1 peerCalls=1 coordRPC=4 edgesRead=20
+            fan-in: deliveries=3 acks=0 (0%) peakInFlight=1 ledgerBusy=0.01ms
+        3hop_fixed                  2.31        6        3      1      2      0      1.90      0.41      1.00      6.8    0.0
+        3hop_fixed+chain            3.06        1        0      1      2      0      2.84      0.21      0.29     22.1    0.0
+            chains=1 peerCalls=5 coordRPC=1 edgesRead=101
+        3hop_fixed+oneway           2.43       10        0      1      2      0      2.25      0.18      0.27     24.8    0.0
+            chains=1 peerCalls=5 coordRPC=10 edgesRead=92
+            fan-in: deliveries=9 acks=0 (0%) peakInFlight=1 ledgerBusy=0.03ms
+        2hop_anon                   1.31        5        2      1      2      0      1.15      0.16      0.55      1.2    0.0
+        2hop_anon+chain             1.95        1        0      1      2      0      1.81      0.14      0.40      4.8    0.0
+            chains=1 peerCalls=2 coordRPC=1 edgesRead=38
+        2hop_anon+oneway            1.71        5        0      1      2      0      1.57      0.14      0.29      5.7    0.0
+            chains=1 peerCalls=2 coordRPC=5 edgesRead=22
+            fan-in: deliveries=4 acks=0 (0%) peakInFlight=1 ledgerBusy=0.01ms
+        3hop_anon                   1.93        6        3      1      2      0      1.55      0.38      0.76      6.8    0.0
+        3hop_anon+chain             2.78        1        0      1      2      0      2.60      0.19      0.35     22.1    0.0
+            chains=1 peerCalls=5 coordRPC=1 edgesRead=101
+        3hop_anon+oneway            2.16       10        0      1      2      0      2.02      0.14      0.22     24.8    0.0
+            chains=1 peerCalls=5 coordRPC=10 edgesRead=92
+            fan-in: deliveries=9 acks=0 (0%) peakInFlight=2 ledgerBusy=0.04ms
+        3hop_anon_all_ends          3.23        5        3      1      1      0      1.64      1.59      0.79     29.4    0.0
+        3hop_anon_all_ends+chain      2.48        1        0      1      1      0      2.01      0.47      0.18     22.1    0.0
+            chains=1 peerCalls=5 coordRPC=1 edgesRead=101
+        3hop_anon_all_ends+oneway      2.26       10        0      1      1      0      1.65      0.61      0.16     24.8    0.0
+            chains=1 peerCalls=5 coordRPC=10 edgesRead=92
+            fan-in: deliveries=9 acks=0 (0%) peakInFlight=1 ledgerBusy=0.03ms
+        4hop_anon_all_ends          8.83        6        4      1      1      0      3.12      5.71      1.30     93.0    0.0
+        4hop_anon_all_ends+chain      6.14        1        0      1      1      0      4.70      1.44      0.17     79.6    0.0
+            chains=1 peerCalls=16 coordRPC=1 edgesRead=484
+        4hop_anon_all_ends+oneway      4.77       26        0      1      1      0      3.25      1.52      0.14     87.7    0.0
+            chains=1 peerCalls=16 coordRPC=26 edgesRead=326
+            fan-in: deliveries=25 acks=1 (4%) peakInFlight=2 ledgerBusy=0.11ms
+        4hop_edge_property          2.68        4        1      2      1      0      2.18      0.49      1.11      6.6    0.0
+        4hop_edge_property+chain      1.55        1        0      1      1      0      1.40      0.16      0.14      2.0    0.0
+            chains=1 peerCalls=0 coordRPC=1 edgesRead=4
+        4hop_edge_property+oneway      1.42        2        0      1      1      0      1.29      0.14      0.12      3.2    0.0
+            chains=1 peerCalls=0 coordRPC=2 edgesRead=4
+            fan-in: deliveries=1 acks=0 (0%) peakInFlight=1 ledgerBusy=0.00ms
+        4hop_vertex_property        1.56        4        1      1      2      0      1.34      0.22      0.76      1.2    0.0
+        4hop_vertex_property+chain      1.04        1        0      1      1      0      0.94      0.10      0.13      1.2    0.0
+            chains=1 peerCalls=1 coordRPC=1 edgesRead=3
+        4hop_vertex_property+oneway      1.03        4        0      1      1      0      0.93      0.10      0.11      2.2    0.0
+            chains=1 peerCalls=1 coordRPC=4 edgesRead=3
+            fan-in: deliveries=3 acks=0 (0%) peakInFlight=1 ledgerBusy=0.01ms
+        4hop_edge_property_path      2.72        4        1      2      1      0      2.23      0.49      1.15      6.6    0.0
+        4hop_edge_property_path+chain      2.34        1        0      1      1      0      2.13      0.21      0.39      2.0    0.0
+            chains=1 peerCalls=0 coordRPC=1 edgesRead=4
+        4hop_edge_property_path+oneway      1.98        2        0      1      1      0      1.79      0.19      0.36      3.2    0.0
+            chains=1 peerCalls=0 coordRPC=2 edgesRead=4
+            fan-in: deliveries=1 acks=0 (0%) peakInFlight=1 ledgerBusy=0.00ms
+        varlen_2to3                 2.90        5        3      1      1      0      1.47      1.43      0.76     31.0    0.0
+        varlen_2to3+chain           2.79        1        0      1      1      0      2.04      0.75      0.15     22.1    0.0
+            chains=1 peerCalls=5 coordRPC=1 edgesRead=101
+        varlen_2to3+oneway          2.60       13        0      1      1      0      1.72      0.88      0.16     24.9    0.0
+            chains=1 peerCalls=7 coordRPC=13 edgesRead=110
+            fan-in: deliveries=12 acks=0 (0%) peakInFlight=2 ledgerBusy=0.05ms
+        varlen_1to4                 8.32        6        4      1      1      0      2.67      5.65      1.15    112.5    0.0
+        varlen_1to4+chain           7.97        1        0      1      1      0      4.79      3.18      0.26     79.6    0.0
+            chains=1 peerCalls=23 coordRPC=1 edgesRead=595
+        varlen_1to4+oneway          6.91       26        0      1      1      0      4.01      2.89      0.17     87.7    0.0
+            chains=1 peerCalls=16 coordRPC=26 edgesRead=326
+            fan-in: deliveries=25 acks=1 (4%) peakInFlight=2 ledgerBusy=0.12ms
+        varlen_2to4_edge_property     16.39        9        4      4      1      0      9.82      6.58      2.82    112.5    0.0
+        varlen_2to4_edge_property+chain      1.96        1        0      1      1      0      1.78      0.18      0.39      2.0    0.0
+            chains=1 peerCalls=0 coordRPC=1 edgesRead=4
+        varlen_2to4_edge_property+oneway      2.39        2        0      1      1      0      2.14      0.26      0.44      3.2    0.0
+            chains=1 peerCalls=0 coordRPC=2 edgesRead=4
+            fan-in: deliveries=1 acks=0 (0%) peakInFlight=1 ledgerBusy=0.00ms
+        reach_lane                  0.63        3        1      1      1      0      0.55      0.08      0.17      0.1    0.0
+        reach_lane+chain            0.74        0        1      1      1      0      0.65      0.09      0.26      0.1    0.0
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        reach_lane+oneway           0.71        2        0      1      1      0      0.64      0.07      0.13      0.4    0.0
+            chains=1 peerCalls=0 coordRPC=2 edgesRead=0
+            fan-in: deliveries=1 acks=0 (0%) peakInFlight=1 ledgerBusy=0.00ms
+        reach_lane_min3             0.62        3        1      1      1      0      0.54      0.08      0.18      0.1    0.0
+        reach_lane_min3+chain       0.63        0        1      1      1      0      0.55      0.08      0.18      0.1    0.0
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        reach_lane_min3+oneway      0.72        2        0      1      1      0      0.64      0.07      0.13      0.4    0.0
+            chains=1 peerCalls=0 coordRPC=2 edgesRead=0
+            fan-in: deliveries=1 acks=0 (0%) peakInFlight=1 ledgerBusy=0.00ms
+        reach_lane_path             0.85        3        1      1      1      0      0.70      0.14      0.24      0.1    0.0
+        reach_lane_path+chain       0.71        0        1      1      1      0      0.60      0.11      0.21      0.1    0.0
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        reach_lane_path+oneway      0.73        2        0      1      1      0      0.65      0.08      0.12      0.4    0.0
+            chains=1 peerCalls=0 coordRPC=2 edgesRead=0
+            fan-in: deliveries=1 acks=0 (0%) peakInFlight=1 ledgerBusy=0.00ms
+        3hop_named_path             3.09        5        3      1      1      0      1.43      1.67      0.71     29.4    0.0
+        3hop_named_path+chain       3.34        1        0      1      1      0      2.26      1.08      0.16     22.1    0.0
+            chains=1 peerCalls=7 coordRPC=1 edgesRead=116
+        3hop_named_path+oneway      2.87       10        0      1      1      0      1.79      1.08      0.17     24.9    0.0
+            chains=1 peerCalls=5 coordRPC=10 edgesRead=92
+            fan-in: deliveries=9 acks=0 (0%) peakInFlight=1 ledgerBusy=0.03ms
+        4hop_named_path            10.35        6        4      1      1      0      2.55      7.80      1.06     93.0    0.0
+        4hop_named_path+chain      11.34        1        0      1      1      0      5.64      5.69      0.30     79.6    0.0
+            chains=1 peerCalls=23 coordRPC=1 edgesRead=595
+        4hop_named_path+oneway      9.74       26        0      1      1      0      4.70      5.04      0.22     87.7    0.0
+            chains=1 peerCalls=16 coordRPC=26 edgesRead=326
+            fan-in: deliveries=25 acks=1 (4%) peakInFlight=2 ledgerBusy=0.10ms
+        3hop_typed_all_ends         1.28        4        2      1      1      0      1.10      0.18      0.51      1.2    0.0
+        3hop_typed_all_ends+chain      1.22        1        0      1      1      0      1.11      0.10      0.16      0.4    0.0
+            chains=1 peerCalls=1 coordRPC=1 edgesRead=3
+        3hop_typed_all_ends+oneway      1.37        5        0      1      1      0      1.23      0.14      0.18      1.3    0.0
+            chains=1 peerCalls=2 coordRPC=5 edgesRead=6
+            fan-in: deliveries=4 acks=3 (75%) peakInFlight=1 ledgerBusy=0.01ms
+        4hop_typed_all_ends         1.30        4        2      1      1      0      1.12      0.18      0.45      1.2    0.0
+        4hop_typed_all_ends+chain      1.14        1        0      1      1      0      1.03      0.11      0.14      0.4    0.0
+            chains=1 peerCalls=1 coordRPC=1 edgesRead=3
+        4hop_typed_all_ends+oneway      1.13        5        0      1      1      0      1.03      0.10      0.20      1.3    0.0
+            chains=1 peerCalls=2 coordRPC=5 edgesRead=6
+            fan-in: deliveries=4 acks=3 (75%) peakInFlight=1 ledgerBusy=0.01ms
+        varlen_1..4_distinct        9.93        6        4      1      1      0      2.79      7.14      1.23    112.5    0.0
+        varlen_1..4_distinct+chain     10.79        1        0      1      1      0      5.51      5.28      0.32     79.6    0.0
+            chains=1 peerCalls=16 coordRPC=1 edgesRead=502
+        varlen_1..4_distinct+oneway      8.48       26        0      1      1      0      3.77      4.71      0.23     87.8    0.0
+            chains=1 peerCalls=16 coordRPC=26 edgesRead=326
+            fan-in: deliveries=25 acks=1 (4%) peakInFlight=2 ledgerBusy=0.11ms
+        all_shortest               18.90        6        2      2      2      0     15.80      3.10      4.62     91.9    0.0
+        all_shortest+chain         16.57        0        2      2      2      0     13.86      2.71      4.44     91.9    0.0
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        all_shortest+oneway        17.29        0        2      2      2      0     14.43      2.86      4.30     91.9    0.0
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        aggregate_only             59.52        3        0      2      1      0     47.76     11.77     10.02      0.0    0.0
+        aggregate_only+chain       57.53        0        0      2      1      0     46.95     10.58     10.42      0.0    0.0
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        aggregate_only+oneway      58.09        0        0      2      1      0     47.45     10.64     10.14      0.0    0.0
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+          trace 1hop_filtered (offset_ms kind dur_ms items): [0.00 scan 0.16 1] [0.17 hydrate:root 0.17 1] [0.36 adjacency 0.12 3] [0.51 hydrate:vertex 0.36 3] [0.87 bind 0.01 3]
+          trace 1hop_filtered+chain (offset_ms kind dur_ms items): [0.00 scan 0.13 1] [0.14 hydrate:root 0.11 1] [0.27 adjacency 0.08 3] [0.37 hydrate:vertex 0.34 3] [0.71 bind 0.01 3]
+          trace 1hop_filtered+oneway (offset_ms kind dur_ms items): [0.00 scan 0.08 1] [0.09 hydrate:root 0.09 1] [0.19 adjacency 0.06 3] [0.27 hydrate:vertex 0.44 3] [0.71 bind 0.01 3]
+          trace 2hop_one_stop (offset_ms kind dur_ms items): [0.00 scan 0.13 1] [0.14 hydrate:root 0.15 1] [0.32 adjacency 0.10 3] [0.44 hydrate:vertex 0.39 3] [0.84 bind 0.02 3] [0.87 scan 0.29 1] [1.17 adjacency 0.12 0] [1.30 bind 0.00 0]
+          trace 2hop_one_stop+chain (offset_ms kind dur_ms items): [0.00 scan 0.07 1] [0.08 hydrate:root 0.09 1] [0.18 chain 0.47 0] [0.66 scan 0.24 1]
+          trace 2hop_one_stop+oneway (offset_ms kind dur_ms items): [0.00 scan 0.36 1] [0.38 hydrate:root 0.15 1] [0.55 chain 0.60 0] [1.16 scan 0.12 1]
+          trace 3hop_fixed (offset_ms kind dur_ms items): [0.00 scan 0.28 1] [0.29 hydrate:root 0.12 1] [0.43 adjacency 0.09 4] [0.54 bind 0.01 4] [0.55 adjacency 0.32 18] [0.95 bind 0.05 18] [1.02 scan 0.08 1] [1.15 adjacency 0.19 0] [1.34 bind 0.00 0]
+          trace 3hop_fixed+chain (offset_ms kind dur_ms items): [0.00 scan 0.12 1] [0.15 hydrate:root 0.11 1] [0.28 chain 0.95 0] [1.24 scan 0.27 1]
+          trace 3hop_fixed+oneway (offset_ms kind dur_ms items): [0.00 scan 0.11 1] [0.11 hydrate:root 0.12 1] [0.25 chain 0.91 0] [1.17 scan 0.29 1]
+          trace 2hop_anon (offset_ms kind dur_ms items): [0.00 scan 0.34 1] [0.35 hydrate:root 0.13 1] [0.50 adjacency 0.08 4] [0.60 bind 0.01 4] [0.61 scan 0.07 1] [0.70 adjacency 0.09 0] [0.79 bind 0.00 0]
+          trace 2hop_anon+chain (offset_ms kind dur_ms items): [0.00 scan 0.12 1] [0.14 hydrate:root 0.15 1] [0.30 chain 0.49 0] [0.80 scan 0.27 1]
+          trace 2hop_anon+oneway (offset_ms kind dur_ms items): [0.00 scan 0.25 1] [0.26 hydrate:root 0.11 1] [0.38 chain 0.47 0] [0.86 scan 0.07 1]
+          trace 3hop_anon (offset_ms kind dur_ms items): [0.00 scan 0.25 1] [0.26 hydrate:root 0.13 1] [0.40 adjacency 0.07 4] [0.50 bind 0.01 4] [0.52 adjacency 0.27 18] [0.87 bind 0.04 18] [0.92 scan 0.10 1] [1.05 adjacency 0.15 0] [1.20 bind 0.00 0]
+          trace 3hop_anon+chain (offset_ms kind dur_ms items): [0.00 scan 0.11 1] [0.12 hydrate:root 0.14 1] [0.28 chain 0.88 0] [1.18 scan 0.28 1]
+          trace 3hop_anon+oneway (offset_ms kind dur_ms items): [0.00 scan 0.11 1] [0.12 hydrate:root 0.10 1] [0.24 chain 0.75 0] [0.99 scan 0.36 1]
+          trace 3hop_anon_all_ends (offset_ms kind dur_ms items): [0.00 scan 0.30 1] [0.31 hydrate:root 0.11 1] [0.44 adjacency 0.06 3] [0.52 bind 0.00 3] [0.53 adjacency 0.26 17] [0.84 bind 0.03 17] [0.89 adjacency 0.33 76] [1.45 bind 0.17 85]
+          trace 3hop_anon_all_ends+chain (offset_ms kind dur_ms items): [0.00 scan 0.11 1] [0.12 hydrate:root 0.12 1] [0.24 chain 0.78 0]
+          trace 3hop_anon_all_ends+oneway (offset_ms kind dur_ms items): [0.00 scan 0.08 1] [0.09 hydrate:root 0.09 1] [0.19 chain 0.74 0]
+          trace 4hop_anon_all_ends (offset_ms kind dur_ms items): [0.00 scan 0.17 1] [0.18 hydrate:root 0.11 1] [0.31 adjacency 0.06 3] [0.39 bind 0.01 3] [0.40 adjacency 0.36 18] [0.85 bind 0.03 18] [0.90 adjacency 0.45 61] [1.55 bind 0.13 92] [1.74 adjacency 0.62 174] [3.34 bind 0.98 477]
+          trace 4hop_anon_all_ends+chain (offset_ms kind dur_ms items): [0.00 scan 0.15 1] [0.17 hydrate:root 0.12 1] [0.30 chain 1.73 0]
+          trace 4hop_anon_all_ends+oneway (offset_ms kind dur_ms items): [0.00 scan 0.11 1] [0.12 hydrate:root 0.10 1] [0.23 chain 1.57 0]
+          trace 4hop_edge_property (offset_ms kind dur_ms items): [0.00 scan 0.26 1] [0.26 hydrate:root 0.11 1] [0.38 adjacency 0.06 4] [0.46 hydrate:edge 0.13 4] [0.60 bind 0.01 4]
+          trace 4hop_edge_property+chain (offset_ms kind dur_ms items): [0.00 scan 0.27 1] [0.28 hydrate:root 0.11 1] [0.42 chain 0.11 0]
+          trace 4hop_edge_property+oneway (offset_ms kind dur_ms items): [0.00 scan 0.25 1] [0.26 hydrate:root 0.11 1] [0.39 chain 0.12 0]
+          trace 4hop_vertex_property (offset_ms kind dur_ms items): [0.00 scan 0.08 1] [0.09 hydrate:root 0.10 1] [0.20 scan 0.41 50] [0.67 adjacency 0.07 3] [0.76 bind 0.00 3]
+          trace 4hop_vertex_property+chain (offset_ms kind dur_ms items): [0.00 scan 0.07 1] [0.08 hydrate:root 0.10 1] [0.20 chain 0.33 0]
+          trace 4hop_vertex_property+oneway (offset_ms kind dur_ms items): [0.00 scan 0.08 1] [0.09 hydrate:root 0.09 1] [0.20 chain 0.38 0]
+          trace 4hop_edge_property_path (offset_ms kind dur_ms items): [0.00 scan 0.27 1] [0.28 hydrate:root 0.11 1] [0.40 adjacency 0.07 4] [0.50 hydrate:edge 0.15 4] [0.66 bind 0.02 4]
+          trace 4hop_edge_property_path+chain (offset_ms kind dur_ms items): [0.00 scan 0.33 1] [0.34 hydrate:root 0.14 1] [0.51 chain 0.13 0]
+          trace 4hop_edge_property_path+oneway (offset_ms kind dur_ms items): [0.00 scan 0.31 1] [0.32 hydrate:root 0.11 1] [0.46 chain 0.13 0]
+          trace varlen_2to3 (offset_ms kind dur_ms items): [0.00 scan 0.09 1] [0.10 hydrate:root 0.13 1] [0.25 adjacency 0.06 3] [0.33 adjacency 0.30 18] [0.68 bind 0.04 18] [0.74 adjacency 0.43 71] [1.45 bind 0.15 92]
+          trace varlen_2to3+chain (offset_ms kind dur_ms items): [0.00 scan 0.08 1] [0.09 hydrate:root 0.09 1] [0.19 chain 0.87 0]
+          trace varlen_2to3+oneway (offset_ms kind dur_ms items): [0.00 scan 0.28 1] [0.29 hydrate:root 0.10 1] [0.40 chain 0.69 0]
+          trace varlen_1to4 (offset_ms kind dur_ms items): [0.00 scan 0.38 1] [0.39 hydrate:root 0.35 1] [0.76 adjacency 0.27 3] [1.05 bind 0.01 3] [1.06 adjacency 0.10 12] [1.20 bind 0.02 12] [1.24 adjacency 0.38 60] [1.82 bind 0.13 65] [1.97 adjacency 0.51 272] [3.29 bind 0.59 354]
+          trace varlen_1to4+chain (offset_ms kind dur_ms items): [0.00 scan 0.32 1] [0.33 hydrate:root 0.16 1] [0.50 chain 2.01 0]
+          trace varlen_1to4+oneway (offset_ms kind dur_ms items): [0.00 scan 0.16 1] [0.17 hydrate:root 0.14 1] [0.32 chain 1.58 0]
+          trace varlen_2to4_edge_property (offset_ms kind dur_ms items): [0.00 scan 0.49 1] [0.50 hydrate:root 0.14 1] [0.67 adjacency 0.07 4] [0.75 adjacency 0.38 18] [1.23 hydrate:edge 0.55 22] [1.80 bind 0.05 18] [1.87 adjacency 0.45 88] [2.78 hydrate:edge 1.71 79] [4.58 bind 0.27 94] [4.92 adjacency 1.45 338] [8.03 hydrate:edge 3.28 269] [11.54 bind 1.09 497]
+          trace varlen_2to4_edge_property+chain (offset_ms kind dur_ms items): [0.00 scan 0.29 1] [0.30 hydrate:root 0.13 1] [0.44 chain 0.10 0]
+          trace varlen_2to4_edge_property+oneway (offset_ms kind dur_ms items): [0.00 scan 0.30 1] [0.31 hydrate:root 0.11 1] [0.43 chain 0.13 0]
+          trace reach_lane (offset_ms kind dur_ms items): [0.00 scan 0.07 1] [0.08 hydrate:root 0.08 1] [0.17 adjacency 0.05 0]
+          trace reach_lane+chain (offset_ms kind dur_ms items): [0.00 scan 0.08 1] [0.10 hydrate:root 0.09 1] [0.21 adjacency 0.06 0]
+          trace reach_lane+oneway (offset_ms kind dur_ms items): [0.00 scan 0.07 1] [0.07 hydrate:root 0.08 1] [0.17 chain 0.08 0]
+          trace reach_lane_min3 (offset_ms kind dur_ms items): [0.00 scan 0.09 1] [0.10 hydrate:root 0.11 1] [0.23 adjacency 0.06 0]
+          trace reach_lane_min3+chain (offset_ms kind dur_ms items): [0.00 scan 0.07 1] [0.08 hydrate:root 0.08 1] [0.17 adjacency 0.05 0]
+          trace reach_lane_min3+oneway (offset_ms kind dur_ms items): [0.00 scan 0.07 1] [0.07 hydrate:root 0.08 1] [0.16 chain 0.07 0]
+          trace reach_lane_path (offset_ms kind dur_ms items): [0.00 scan 0.07 1] [0.07 hydrate:root 0.08 1] [0.17 adjacency 0.05 0]
+          trace reach_lane_path+chain (offset_ms kind dur_ms items): [0.00 scan 0.12 1] [0.12 hydrate:root 0.10 1] [0.25 adjacency 0.05 0]
+          trace reach_lane_path+oneway (offset_ms kind dur_ms items): [0.00 scan 0.07 1] [0.07 hydrate:root 0.08 1] [0.17 chain 0.07 0]
+          trace 3hop_named_path (offset_ms kind dur_ms items): [0.00 scan 0.26 1] [0.27 hydrate:root 0.31 1] [0.60 adjacency 0.25 3] [0.87 bind 0.01 3] [0.88 adjacency 0.09 12] [1.01 bind 0.02 12] [1.04 adjacency 0.35 55] [1.57 bind 0.13 65]
+          trace 3hop_named_path+chain (offset_ms kind dur_ms items): [0.00 scan 0.28 1] [0.29 hydrate:root 0.13 1] [0.44 chain 0.96 0]
+          trace 3hop_named_path+oneway (offset_ms kind dur_ms items): [0.00 scan 0.11 1] [0.12 hydrate:root 0.11 1] [0.25 chain 0.88 0]
+          trace 4hop_named_path (offset_ms kind dur_ms items): [0.00 scan 0.18 1] [0.20 hydrate:root 0.11 1] [0.33 adjacency 0.07 3] [0.41 bind 0.01 3] [0.42 adjacency 0.33 18] [0.82 bind 0.03 18] [0.87 adjacency 0.35 61] [1.48 bind 0.18 92] [1.73 adjacency 0.53 174] [3.13 bind 0.99 477]
+          trace 4hop_named_path+chain (offset_ms kind dur_ms items): [0.00 scan 0.47 1] [0.49 hydrate:root 0.16 1] [0.67 chain 2.18 0]
+          trace 4hop_named_path+oneway (offset_ms kind dur_ms items): [0.00 scan 0.17 1] [0.18 hydrate:root 0.11 1] [0.31 chain 2.25 0]
+          trace 3hop_typed_all_ends (offset_ms kind dur_ms items): [0.00 scan 0.10 1] [0.11 hydrate:root 0.12 1] [0.25 adjacency 0.06 3] [0.33 bind 0.01 3] [0.34 adjacency 0.31 0] [0.65 bind 0.00 0]
+          trace 3hop_typed_all_ends+chain (offset_ms kind dur_ms items): [0.00 scan 0.09 1] [0.10 hydrate:root 0.10 1] [0.22 chain 0.42 0]
+          trace 3hop_typed_all_ends+oneway (offset_ms kind dur_ms items): [0.00 scan 0.11 1] [0.12 hydrate:root 0.11 1] [0.26 chain 0.55 0]
+          trace 4hop_typed_all_ends (offset_ms kind dur_ms items): [0.00 scan 0.12 1] [0.12 hydrate:root 0.11 1] [0.25 adjacency 0.06 3] [0.32 bind 0.01 3] [0.33 adjacency 0.29 0] [0.63 bind 0.00 0]
+          trace 4hop_typed_all_ends+chain (offset_ms kind dur_ms items): [0.00 scan 0.09 1] [0.10 hydrate:root 0.09 1] [0.20 chain 0.39 0]
+          trace 4hop_typed_all_ends+oneway (offset_ms kind dur_ms items): [0.00 scan 0.08 1] [0.08 hydrate:root 0.09 1] [0.19 chain 0.39 0]
+          trace varlen_1..4_distinct (offset_ms kind dur_ms items): [0.00 scan 0.55 1] [0.58 hydrate:root 0.38 1] [0.98 adjacency 0.27 3] [1.27 bind 0.01 3] [1.28 adjacency 0.13 12] [1.45 bind 0.02 12] [1.48 adjacency 0.45 60] [2.16 bind 0.11 65] [2.29 adjacency 0.62 272] [3.75 bind 0.65 354]
+          trace varlen_1..4_distinct+chain (offset_ms kind dur_ms items): [0.00 scan 0.98 1] [0.99 hydrate:root 0.16 1] [1.17 chain 2.42 0]
+          trace varlen_1..4_distinct+oneway (offset_ms kind dur_ms items): [0.00 scan 0.23 1] [0.25 hydrate:root 0.12 1] [0.38 chain 2.10 0]
+          trace all_shortest (offset_ms kind dur_ms items): [0.00 scan 0.32 1] [0.33 hydrate:root 0.33 1] [0.69 scan 0.25 1] [0.95 adjacency 0.27 8] [1.26 adjacency 0.33 45] [1.74 hydrate:vertex 0.13 1]
+          trace all_shortest+chain (offset_ms kind dur_ms items): [0.00 scan 0.30 1] [0.31 hydrate:root 0.32 1] [0.66 scan 0.24 1] [0.90 adjacency 0.26 8] [1.22 adjacency 0.45 45] [1.81 hydrate:vertex 0.13 1]
+          trace all_shortest+oneway (offset_ms kind dur_ms items): [0.00 scan 0.29 1] [0.30 hydrate:root 0.32 1] [0.65 scan 0.26 1] [0.93 adjacency 0.25 8] [1.21 adjacency 0.34 45] [1.69 hydrate:vertex 0.12 1]
+          trace aggregate_only (offset_ms kind dur_ms items): [0.00 scan 4.22 2000] [5.58 hydrate:root 18.93 1024] [24.93 hydrate:root 23.54 976]
+          trace aggregate_only+chain (offset_ms kind dur_ms items): [0.00 scan 4.14 2000] [5.55 hydrate:root 17.72 1024] [23.69 hydrate:root 22.49 976]
+          trace aggregate_only+oneway (offset_ms kind dur_ms items): [0.00 scan 3.77 2000] [5.12 hydrate:root 18.05 1024] [23.59 hydrate:root 22.43 976]
+    barrier_breakdown_test.go:620: 
+        nodes=3 rtt=500µs (airports=2000 routes=12000)
+        query                    wall_ms  fanouts   adjRPC   hydr   scan    agg fanout_ms  local_ms  strag_ms   adj_KB remote
+        1hop_filtered               2.56        4        1      2      1      0      2.32      0.24      1.23      1.1    2.7
+        1hop_filtered+chain         2.62        0        1      2      1      0      2.37      0.24      1.25      1.1    2.7
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        1hop_filtered+oneway        2.62        0        1      2      1      0      2.36      0.26      1.22      1.1    2.8
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        2hop_one_stop               3.61        6        2      2      2      0      3.40      0.20      1.84      1.2    4.1
+        2hop_one_stop+chain         3.24        1        0      1      2      0      3.08      0.15      0.63      4.8    3.1
+            chains=1 peerCalls=1 coordRPC=1 edgesRead=21
+        2hop_one_stop+oneway        3.08        4        0      1      2      0      2.93      0.15      0.59      5.7    3.1
+            chains=1 peerCalls=1 coordRPC=4 edgesRead=20
+            fan-in: deliveries=3 acks=0 (0%) peakInFlight=1 ledgerBusy=0.01ms
+        3hop_fixed                  3.96        6        3      1      2      0      3.59      0.37      1.76      6.8    4.2
+        3hop_fixed+chain            4.67        1        0      1      2      0      4.53      0.14      0.60     22.1    3.1
+            chains=1 peerCalls=5 coordRPC=1 edgesRead=105
+        3hop_fixed+oneway           4.02       10        0      1      2      0      3.89      0.13      0.56     24.9    3.2
+            chains=1 peerCalls=5 coordRPC=10 edgesRead=102
+            fan-in: deliveries=9 acks=0 (0%) peakInFlight=1 ledgerBusy=0.03ms
+        2hop_anon                   2.86        5        2      1      2      0      2.68      0.17      1.35      1.2    3.2
+        2hop_anon+chain             3.04        1        0      1      2      0      2.94      0.09      0.67      4.8    3.0
+            chains=1 peerCalls=1 coordRPC=1 edgesRead=21
+        2hop_anon+oneway            3.16        4        0      1      2      0      3.03      0.12      0.64      5.7    3.0
+            chains=1 peerCalls=1 coordRPC=4 edgesRead=21
+            fan-in: deliveries=3 acks=0 (0%) peakInFlight=1 ledgerBusy=0.01ms
+        3hop_anon                   3.89        6        3      1      2      0      3.54      0.34      1.70      6.8    4.2
+        3hop_anon+chain             4.54        1        0      1      2      0      4.41      0.13      0.61     22.1    3.1
+            chains=1 peerCalls=5 coordRPC=1 edgesRead=101
+        3hop_anon+oneway            4.06       10        0      1      2      0      3.92      0.14      0.60     24.9    3.1
+            chains=1 peerCalls=5 coordRPC=10 edgesRead=102
+            fan-in: deliveries=9 acks=0 (0%) peakInFlight=1 ledgerBusy=0.03ms
+        3hop_anon_all_ends          4.81        5        3      1      1      0      3.40      1.41      1.62     29.4    3.8
+        3hop_anon_all_ends+chain      4.81        1        0      1      1      0      4.27      0.55      0.35     22.1    2.2
+            chains=1 peerCalls=5 coordRPC=1 edgesRead=101
+        3hop_anon_all_ends+oneway      4.12       10        0      1      1      0      3.43      0.69      0.38     24.9    2.2
+            chains=1 peerCalls=5 coordRPC=10 edgesRead=92
+            fan-in: deliveries=9 acks=0 (0%) peakInFlight=1 ledgerBusy=0.04ms
+        4hop_anon_all_ends         10.72        6        4      1      1      0      4.97      5.76      2.14     93.0    4.7
+        4hop_anon_all_ends+chain      7.80        1        0      1      1      0      6.57      1.23      0.38     79.6    2.2
+            chains=1 peerCalls=16 coordRPC=1 edgesRead=484
+        4hop_anon_all_ends+oneway      7.14       26        0      1      1      0      5.12      2.02      0.42     87.8    2.3
+            chains=1 peerCalls=16 coordRPC=26 edgesRead=326
+            fan-in: deliveries=25 acks=1 (4%) peakInFlight=2 ledgerBusy=0.12ms
+        4hop_edge_property          5.35        4        1      2      1      0      4.86      0.49      2.10      6.6    5.5
+        4hop_edge_property+chain      3.10        1        0      1      1      0      2.98      0.12      0.41      2.0    2.2
+            chains=1 peerCalls=0 coordRPC=1 edgesRead=4
+        4hop_edge_property+oneway      3.05        2        0      1      1      0      2.91      0.15      0.39      3.2    2.2
+            chains=1 peerCalls=0 coordRPC=2 edgesRead=4
+            fan-in: deliveries=1 acks=0 (0%) peakInFlight=1 ledgerBusy=0.00ms
+        4hop_vertex_property        3.04        4        1      1      2      0      2.85      0.20      1.01      1.2    3.2
+        4hop_vertex_property+chain      2.51        1        0      1      1      0      2.40      0.11      0.43      1.2    2.2
+            chains=1 peerCalls=1 coordRPC=1 edgesRead=3
+        4hop_vertex_property+oneway      2.56        4        0      1      1      0      2.45      0.12      0.42      2.2    2.2
+            chains=1 peerCalls=1 coordRPC=4 edgesRead=3
+            fan-in: deliveries=3 acks=0 (0%) peakInFlight=1 ledgerBusy=0.01ms
+        4hop_edge_property_path      5.26        4        1      2      1      0      4.77      0.49      1.94      6.6    5.4
+        4hop_edge_property_path+chain      4.52        1        0      1      1      0      4.31      0.21      1.17      2.0    3.7
+            chains=1 peerCalls=0 coordRPC=1 edgesRead=4
+        4hop_edge_property_path+oneway      4.54        2        0      1      1      0      4.32      0.22      1.11      3.2    3.7
+            chains=1 peerCalls=0 coordRPC=2 edgesRead=4
+            fan-in: deliveries=1 acks=0 (0%) peakInFlight=1 ledgerBusy=0.00ms
+        varlen_2to3                 4.52        5        3      1      1      0      3.35      1.16      1.65     31.0    3.7
+        varlen_2to3+chain           5.24        1        0      1      1      0      4.34      0.90      0.26     22.1    2.2
+            chains=1 peerCalls=5 coordRPC=1 edgesRead=101
+        varlen_2to3+oneway          4.01       10        0      1      1      0      3.09      0.92      0.37     24.9    2.3
+            chains=1 peerCalls=5 coordRPC=10 edgesRead=92
+            fan-in: deliveries=9 acks=0 (0%) peakInFlight=1 ledgerBusy=0.03ms
+        varlen_1to4                10.41        6        4      1      1      0      5.21      5.20      2.26    112.5    4.7
+        varlen_1to4+chain          10.12        1        0      1      1      0      7.13      2.99      0.33     79.6    2.2
+            chains=1 peerCalls=23 coordRPC=1 edgesRead=595
+        varlen_1to4+oneway          9.17       26        0      1      1      0      5.72      3.45      0.38     87.9    2.6
+            chains=1 peerCalls=16 coordRPC=26 edgesRead=326
+            fan-in: deliveries=25 acks=1 (4%) peakInFlight=1 ledgerBusy=0.12ms
+        varlen_2to4_edge_property     18.70        9        4      4      1      0     12.94      5.77      4.15    112.5    7.7
+        varlen_2to4_edge_property+chain      4.40        1        0      1      1      0      4.21      0.19      1.18      2.0    3.8
+            chains=1 peerCalls=0 coordRPC=1 edgesRead=4
+        varlen_2to4_edge_property+oneway      4.54        2        0      1      1      0      4.31      0.24      1.07      3.2    3.8
+            chains=1 peerCalls=0 coordRPC=2 edgesRead=4
+            fan-in: deliveries=1 acks=0 (0%) peakInFlight=1 ledgerBusy=0.00ms
+        reach_lane                  1.55        3        1      1      1      0      1.46      0.08      0.57      0.1    1.8
+        reach_lane+chain            1.56        0        1      1      1      0      1.47      0.09      0.58      0.1    1.8
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        reach_lane+oneway           1.94        2        0      1      1      0      1.85      0.08      0.45      0.4    1.8
+            chains=1 peerCalls=0 coordRPC=2 edgesRead=0
+            fan-in: deliveries=1 acks=0 (0%) peakInFlight=1 ledgerBusy=0.00ms
+        reach_lane_min3             1.53        3        1      1      1      0      1.45      0.08      0.57      0.1    1.8
+        reach_lane_min3+chain       1.54        0        1      1      1      0      1.45      0.08      0.58      0.1    1.8
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        reach_lane_min3+oneway      1.94        2        0      1      1      0      1.86      0.09      0.45      0.4    1.8
+            chains=1 peerCalls=0 coordRPC=2 edgesRead=0
+            fan-in: deliveries=1 acks=0 (0%) peakInFlight=1 ledgerBusy=0.00ms
+        reach_lane_path             1.76        3        1      1      1      0      1.63      0.13      0.49      0.1    1.8
+        reach_lane_path+chain       1.63        0        1      1      1      0      1.52      0.11      0.55      0.1    1.8
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        reach_lane_path+oneway      1.90        2        0      1      1      0      1.82      0.09      0.45      0.4    1.8
+            chains=1 peerCalls=0 coordRPC=2 edgesRead=0
+            fan-in: deliveries=1 acks=0 (0%) peakInFlight=1 ledgerBusy=0.00ms
+        3hop_named_path             4.83        5        3      1      1      0      3.38      1.44      1.72     29.4    3.7
+        3hop_named_path+chain       4.91        1        0      1      1      0      3.93      0.97      0.37     22.1    2.2
+            chains=1 peerCalls=5 coordRPC=1 edgesRead=101
+        3hop_named_path+oneway      4.79       10        0      1      1      0      3.50      1.29      0.42     24.9    2.2
+            chains=1 peerCalls=5 coordRPC=10 edgesRead=92
+            fan-in: deliveries=9 acks=0 (0%) peakInFlight=1 ledgerBusy=0.04ms
+        4hop_named_path            12.05        6        4      1      1      0      4.91      7.14      2.04     93.0    4.7
+        4hop_named_path+chain      12.68        1        0      1      1      0      7.57      5.11      0.37     79.6    2.2
+            chains=1 peerCalls=16 coordRPC=1 edgesRead=502
+        4hop_named_path+oneway     11.07       35        0      1      1      0      5.92      5.14      0.35     87.8    2.2
+            chains=1 peerCalls=23 coordRPC=35 edgesRead=448
+            fan-in: deliveries=34 acks=2 (6%) peakInFlight=2 ledgerBusy=0.15ms
+        3hop_typed_all_ends         2.39        4        2      1      1      0      2.24      0.15      1.32      1.2    2.7
+        3hop_typed_all_ends+chain      2.33        1        0      1      1      0      2.25      0.08      0.44      0.4    2.2
+            chains=1 peerCalls=1 coordRPC=1 edgesRead=3
+        3hop_typed_all_ends+oneway      2.32        4        0      1      1      0      2.24      0.08      0.44      1.3    2.2
+            chains=1 peerCalls=1 coordRPC=4 edgesRead=3
+            fan-in: deliveries=3 acks=2 (67%) peakInFlight=1 ledgerBusy=0.01ms
+        4hop_typed_all_ends         2.56        4        2      1      1      0      2.41      0.15      1.26      1.2    2.7
+        4hop_typed_all_ends+chain      2.36        1        0      1      1      0      2.28      0.08      0.44      0.4    2.2
+            chains=1 peerCalls=1 coordRPC=1 edgesRead=3
+        4hop_typed_all_ends+oneway      2.42        4        0      1      1      0      2.32      0.09      0.45      1.3    2.2
+            chains=1 peerCalls=1 coordRPC=4 edgesRead=3
+            fan-in: deliveries=3 acks=2 (67%) peakInFlight=1 ledgerBusy=0.01ms
+        varlen_1..4_distinct       12.61        6        4      1      1      0      5.55      7.06      2.45    112.5    4.7
+        varlen_1..4_distinct+chain     11.23        1        0      1      1      0      7.08      4.16      0.33     79.6    2.2
+            chains=1 peerCalls=23 coordRPC=1 edgesRead=595
+        varlen_1..4_distinct+oneway      9.88       35        0      1      1      0      5.65      4.23      0.41     87.8    2.2
+            chains=1 peerCalls=23 coordRPC=35 edgesRead=448
+            fan-in: deliveries=34 acks=2 (6%) peakInFlight=3 ledgerBusy=0.14ms
+        all_shortest               22.41        6        2      2      2      0     19.56      2.85      6.10     91.9    8.6
+        all_shortest+chain         21.98        0        2      2      2      0     18.82      3.16      5.88     91.9    8.6
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        all_shortest+oneway        23.94        0        2      2      2      0     20.48      3.46      6.46     91.9    8.7
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        aggregate_only             59.04        3        0      2      1      0     48.64     10.41     10.38      0.0    3.0
+        aggregate_only+chain       57.85        0        0      2      1      0     46.85     11.00      9.50      0.0    3.0
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        aggregate_only+oneway      58.07        0        0      2      1      0     47.13     10.94      9.56      0.0    3.0
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        
+    barrier_breakdown_test.go:620: 
+        nodes=3 rtt=2ms (airports=2000 routes=12000)
+        query                    wall_ms  fanouts   adjRPC   hydr   scan    agg fanout_ms  local_ms  strag_ms   adj_KB remote
+        1hop_filtered               6.78        4        1      2      1      0      6.52      0.26      2.44      1.1    2.7
+        1hop_filtered+chain         6.65        0        1      2      1      0      6.37      0.27      2.35      1.1    2.7
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        1hop_filtered+oneway        6.64        0        1      2      1      0      6.38      0.26      2.35      1.1    2.7
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        2hop_one_stop              10.02        6        2      2      2      0      9.77      0.24      2.97      1.2    4.1
+        2hop_one_stop+chain         8.64        1        0      1      2      0      8.47      0.16      0.55      4.8    3.1
+            chains=1 peerCalls=1 coordRPC=1 edgesRead=21
+        2hop_one_stop+oneway        8.87        4        0      1      2      0      8.66      0.22      0.56      5.7    3.1
+            chains=1 peerCalls=1 coordRPC=4 edgesRead=21
+            fan-in: deliveries=3 acks=0 (0%) peakInFlight=1 ledgerBusy=0.01ms
+        3hop_fixed                 10.51        6        3      1      2      0     10.10      0.41      2.93      6.8    4.2
+        3hop_fixed+chain           11.56        1        0      1      2      0     11.40      0.15      0.55     22.1    3.1
+            chains=1 peerCalls=5 coordRPC=1 edgesRead=105
+        3hop_fixed+oneway           9.82       10        0      1      2      0      9.67      0.14      0.55     24.9    3.1
+            chains=1 peerCalls=5 coordRPC=10 edgesRead=102
+            fan-in: deliveries=9 acks=0 (0%) peakInFlight=2 ledgerBusy=0.03ms
+        2hop_anon                   7.66        5        2      1      2      0      7.49      0.17      1.63      1.2    3.2
+        2hop_anon+chain             8.50        1        0      1      2      0      8.38      0.12      0.57      4.8    3.0
+            chains=1 peerCalls=1 coordRPC=1 edgesRead=21
+        2hop_anon+oneway            8.41        4        0      1      2      0      8.29      0.12      0.56      5.7    3.0
+            chains=1 peerCalls=1 coordRPC=4 edgesRead=21
+            fan-in: deliveries=3 acks=0 (0%) peakInFlight=1 ledgerBusy=0.01ms
+        3hop_anon                  10.23        6        3      1      2      0      9.86      0.36      2.91      6.8    4.2
+        3hop_anon+chain            11.88        1        0      1      2      0     11.70      0.18      0.57     22.1    3.1
+            chains=1 peerCalls=7 coordRPC=1 edgesRead=116
+        3hop_anon+oneway            9.72       13        0      1      2      0      9.56      0.16      0.55     24.9    3.1
+            chains=1 peerCalls=7 coordRPC=13 edgesRead=110
+            fan-in: deliveries=12 acks=0 (0%) peakInFlight=2 ledgerBusy=0.04ms
+        3hop_anon_all_ends         10.29        5        3      1      1      0      8.99      1.30      3.42     29.4    3.7
+        3hop_anon_all_ends+chain      9.70        1        0      1      1      0      9.26      0.44      0.46     22.1    2.2
+            chains=1 peerCalls=5 coordRPC=1 edgesRead=101
+        3hop_anon_all_ends+oneway      8.20       10        0      1      1      0      7.63      0.57      0.47     24.9    2.2
+            chains=1 peerCalls=5 coordRPC=10 edgesRead=92
+            fan-in: deliveries=9 acks=0 (0%) peakInFlight=1 ledgerBusy=0.03ms
+        4hop_anon_all_ends         17.67        6        4      1      1      0     11.95      5.72      4.47     93.0    4.7
+        4hop_anon_all_ends+chain     15.29        1        0      1      1      0     13.95      1.34      0.47     79.6    2.2
+            chains=1 peerCalls=16 coordRPC=1 edgesRead=484
+        4hop_anon_all_ends+oneway     11.86       26        0      1      1      0      9.95      1.91      0.47     87.7    2.2
+            chains=1 peerCalls=16 coordRPC=26 edgesRead=326
+            fan-in: deliveries=25 acks=1 (4%) peakInFlight=1 ledgerBusy=0.12ms
+        4hop_edge_property         13.19        4        1      2      1      0     12.69      0.49      3.95      6.6    5.2
+        4hop_edge_property+chain      8.23        1        0      1      1      0      8.08      0.15      0.46      2.0    2.2
+            chains=1 peerCalls=0 coordRPC=1 edgesRead=4
+        4hop_edge_property+oneway      7.32        2        0      1      1      0      7.17      0.14      0.46      3.2    2.2
+            chains=1 peerCalls=0 coordRPC=2 edgesRead=4
+            fan-in: deliveries=1 acks=0 (0%) peakInFlight=1 ledgerBusy=0.00ms
+        4hop_vertex_property        8.02        4        1      1      2      0      7.81      0.21      1.36      1.2    3.2
+        4hop_vertex_property+chain      6.85        1        0      1      1      0      6.73      0.11      0.46      1.2    2.2
+            chains=1 peerCalls=1 coordRPC=1 edgesRead=3
+        4hop_vertex_property+oneway      6.88        5        0      1      1      0      6.75      0.13      0.52      2.2    2.2
+            chains=1 peerCalls=2 coordRPC=5 edgesRead=6
+            fan-in: deliveries=4 acks=0 (0%) peakInFlight=1 ledgerBusy=0.01ms
+        4hop_edge_property_path     13.51        4        1      2      1      0     12.93      0.58      4.01      6.6    5.2
+        4hop_edge_property_path+chain     12.01        1        0      1      1      0     11.68      0.33      1.96      2.0    3.7
+            chains=1 peerCalls=0 coordRPC=1 edgesRead=4
+        4hop_edge_property_path+oneway     11.13        2        0      1      1      0     10.90      0.23      1.95      3.2    3.7
+            chains=1 peerCalls=0 coordRPC=2 edgesRead=4
+            fan-in: deliveries=1 acks=0 (0%) peakInFlight=1 ledgerBusy=0.00ms
+        varlen_2to3                10.28        5        3      1      1      0      8.97      1.31      3.37     31.0    3.7
+        varlen_2to3+chain          10.16        1        0      1      1      0      9.43      0.73      0.47     22.1    2.2
+            chains=1 peerCalls=5 coordRPC=1 edgesRead=101
+        varlen_2to3+oneway          8.70       10        0      1      1      0      7.81      0.89      0.46     24.9    2.2
+            chains=1 peerCalls=5 coordRPC=10 edgesRead=92
+            fan-in: deliveries=9 acks=0 (0%) peakInFlight=1 ledgerBusy=0.03ms
+        varlen_1to4                17.64        6        4      1      1      0     12.19      5.45      4.50    112.5    4.7
+        varlen_1to4+chain          17.26        1        0      1      1      0     14.31      2.95      0.48     79.6    2.2
+            chains=1 peerCalls=16 coordRPC=1 edgesRead=484
+        varlen_1to4+oneway         15.01       26        0      1      1      0     10.88      4.13      0.50     87.8    2.2
+            chains=1 peerCalls=16 coordRPC=26 edgesRead=326
+            fan-in: deliveries=25 acks=1 (4%) peakInFlight=2 ledgerBusy=0.11ms
+        varlen_2to4_edge_property     30.76        9        4      4      1      0     24.83      5.93      8.37    112.5    7.7
+        varlen_2to4_edge_property+chain     11.99        1        0      1      1      0     11.77      0.22      2.06      2.0    3.8
+            chains=1 peerCalls=0 coordRPC=1 edgesRead=4
+        varlen_2to4_edge_property+oneway     11.48        2        0      1      1      0     11.22      0.26      2.07      3.2    3.8
+            chains=1 peerCalls=0 coordRPC=2 edgesRead=4
+            fan-in: deliveries=1 acks=0 (0%) peakInFlight=1 ledgerBusy=0.00ms
+        reach_lane                  4.24        3        1      1      1      0      4.15      0.10      0.62      0.1    1.8
+        reach_lane+chain            4.30        0        1      1      1      0      4.19      0.11      0.62      0.1    1.8
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        reach_lane+oneway           5.38        2        0      1      1      0      5.28      0.09      0.47      0.4    1.8
+            chains=1 peerCalls=0 coordRPC=2 edgesRead=0
+            fan-in: deliveries=1 acks=0 (0%) peakInFlight=1 ledgerBusy=0.00ms
+        reach_lane_min3             4.18        3        1      1      1      0      4.10      0.08      0.60      0.1    1.8
+        reach_lane_min3+chain       4.26        0        1      1      1      0      4.16      0.10      0.62      0.1    1.8
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        reach_lane_min3+oneway      5.41        2        0      1      1      0      5.30      0.11      0.47      0.4    1.8
+            chains=1 peerCalls=0 coordRPC=2 edgesRead=0
+            fan-in: deliveries=1 acks=0 (0%) peakInFlight=1 ledgerBusy=0.00ms
+        reach_lane_path             4.24        3        1      1      1      0      4.14      0.10      0.61      0.1    1.8
+        reach_lane_path+chain       4.27        0        1      1      1      0      4.15      0.12      0.62      0.1    1.8
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        reach_lane_path+oneway      5.58        2        0      1      1      0      5.44      0.14      0.51      0.4    1.8
+            chains=1 peerCalls=0 coordRPC=2 edgesRead=0
+            fan-in: deliveries=1 acks=0 (0%) peakInFlight=1 ledgerBusy=0.00ms
+        3hop_named_path            10.63        5        3      1      1      0      8.98      1.65      3.44     29.4    3.7
+        3hop_named_path+chain      10.99        1        0      1      1      0      9.90      1.09      0.47     22.1    2.2
+            chains=1 peerCalls=7 coordRPC=1 edgesRead=235
+        3hop_named_path+oneway      9.51       10        0      1      1      0      8.06      1.45      0.47     24.9    2.2
+            chains=1 peerCalls=5 coordRPC=10 edgesRead=92
+            fan-in: deliveries=9 acks=0 (0%) peakInFlight=1 ledgerBusy=0.04ms
+        4hop_named_path            19.40        6        4      1      1      0     11.78      7.62      4.47     93.0    4.7
+        4hop_named_path+chain      20.55        1        0      1      1      0     14.85      5.70      0.48     79.6    2.2
+            chains=1 peerCalls=16 coordRPC=1 edgesRead=502
+        4hop_named_path+oneway     16.92       35        0      1      1      0     11.03      5.89      0.47     87.7    2.2
+            chains=1 peerCalls=23 coordRPC=35 edgesRead=448
+            fan-in: deliveries=34 acks=2 (6%) peakInFlight=2 ledgerBusy=0.17ms
+        3hop_typed_all_ends         6.60        4        2      1      1      0      6.42      0.18      2.40      1.2    2.7
+        3hop_typed_all_ends+chain      6.95        1        0      1      1      0      6.79      0.15      0.48      0.4    2.2
+            chains=1 peerCalls=2 coordRPC=1 edgesRead=6
+        3hop_typed_all_ends+oneway      6.66        4        0      1      1      0      6.55      0.11      0.46      1.3    2.2
+            chains=1 peerCalls=1 coordRPC=4 edgesRead=3
+            fan-in: deliveries=3 acks=2 (67%) peakInFlight=1 ledgerBusy=0.01ms
+        4hop_typed_all_ends         6.65        4        2      1      1      0      6.49      0.16      2.48      1.2    2.7
+        4hop_typed_all_ends+chain      6.61        1        0      1      1      0      6.51      0.10      0.46      0.4    2.2
+            chains=1 peerCalls=1 coordRPC=1 edgesRead=3
+        4hop_typed_all_ends+oneway      6.63        4        0      1      1      0      6.53      0.10      0.46      1.3    2.2
+            chains=1 peerCalls=1 coordRPC=4 edgesRead=3
+            fan-in: deliveries=3 acks=2 (67%) peakInFlight=1 ledgerBusy=0.01ms
+        varlen_1..4_distinct       19.27        6        4      1      1      0     12.20      7.07      4.53    112.5    4.7
+        varlen_1..4_distinct+chain     18.77        1        0      1      1      0     14.33      4.44      0.49     79.6    2.2
+            chains=1 peerCalls=16 coordRPC=1 edgesRead=484
+        varlen_1..4_distinct+oneway     16.05       26        0      1      1      0     11.36      4.69      0.48     87.8    2.2
+            chains=1 peerCalls=16 coordRPC=26 edgesRead=326
+            fan-in: deliveries=25 acks=1 (4%) peakInFlight=2 ledgerBusy=0.18ms
+        all_shortest               37.28        6        2      2      2      0     33.99      3.29     11.13     91.9    8.6
+        all_shortest+chain         36.38        0        4      2      2      0     33.49      2.89     10.84     91.9    8.6
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        all_shortest+oneway        36.57        0        4      2      2      0     33.48      3.09     10.62     91.9    8.6
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        aggregate_only             64.89        3        0      2      1      0     53.59     11.30     10.04      0.0    3.0
+        aggregate_only+chain       66.05        0        0      2      1      0     55.03     11.02     10.69      0.0    3.0
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        aggregate_only+oneway      64.00        0        0      2      1      0     52.93     11.06     10.24      0.0    3.0
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        
+    barrier_breakdown_test.go:620: 
+        nodes=3 rtt=5ms (airports=2000 routes=12000)
+        query                    wall_ms  fanouts   adjRPC   hydr   scan    agg fanout_ms  local_ms  strag_ms   adj_KB remote
+        1hop_filtered              15.11        4        1      2      1      0     14.77      0.33      5.56      1.1    2.7
+        1hop_filtered+chain        14.95        0        1      2      1      0     14.63      0.32      5.55      1.1    2.7
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        1hop_filtered+oneway       14.87        0        1      2      1      0     14.57      0.29      5.52      1.1    2.7
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        2hop_one_stop              22.58        6        2      2      2      0     22.29      0.30      6.92      1.2    4.1
+        2hop_one_stop+chain        20.06        1        0      1      2      0     19.82      0.24      1.32      4.8    3.1
+            chains=1 peerCalls=2 coordRPC=1 edgesRead=22
+        2hop_one_stop+oneway       19.74        5        0      1      2      0     19.54      0.20      1.33      5.7    3.1
+            chains=1 peerCalls=2 coordRPC=5 edgesRead=38
+            fan-in: deliveries=4 acks=0 (0%) peakInFlight=1 ledgerBusy=0.01ms
+        3hop_fixed                 23.47        6        3      1      2      0     23.00      0.47      6.91      6.8    4.2
+        3hop_fixed+chain           25.91        1        0      1      2      0     25.71      0.20      1.32     22.1    3.1
+            chains=1 peerCalls=5 coordRPC=1 edgesRead=105
+        3hop_fixed+oneway          21.56       13        0      1      2      0     21.37      0.19      1.32     24.9    3.1
+            chains=1 peerCalls=7 coordRPC=13 edgesRead=110
+            fan-in: deliveries=12 acks=0 (0%) peakInFlight=2 ledgerBusy=0.05ms
+        2hop_anon                  17.41        5        2      1      2      0     17.21      0.20      3.88      1.2    3.2
+        2hop_anon+chain            19.32        1        0      1      2      0     19.17      0.16      1.32      4.8    3.0
+            chains=1 peerCalls=2 coordRPC=1 edgesRead=38
+        2hop_anon+oneway           19.40        5        0      1      2      0     19.22      0.18      1.33      5.7    3.0
+            chains=1 peerCalls=2 coordRPC=5 edgesRead=22
+            fan-in: deliveries=4 acks=0 (0%) peakInFlight=1 ledgerBusy=0.01ms
+        3hop_anon                  23.24        6        3      1      2      0     22.77      0.47      6.91      6.8    4.2
+        3hop_anon+chain            25.60        1        0      1      2      0     25.43      0.17      1.32     22.1    3.1
+            chains=1 peerCalls=5 coordRPC=1 edgesRead=101
+        3hop_anon+oneway           21.60       13        0      1      2      0     21.40      0.20      1.31     24.9    3.1
+            chains=1 peerCalls=7 coordRPC=13 edgesRead=110
+            fan-in: deliveries=12 acks=0 (0%) peakInFlight=2 ledgerBusy=0.05ms
+        3hop_anon_all_ends         21.65        5        3      1      1      0     20.19      1.46      8.02     29.4    3.7
+        3hop_anon_all_ends+chain     21.31        1        0      1      1      0     20.84      0.47      1.09     22.1    2.2
+            chains=1 peerCalls=5 coordRPC=1 edgesRead=101
+        3hop_anon_all_ends+oneway     17.46       10        0      1      1      0     16.92      0.53      1.07     24.9    2.2
+            chains=1 peerCalls=5 coordRPC=10 edgesRead=92
+            fan-in: deliveries=9 acks=0 (0%) peakInFlight=1 ledgerBusy=0.03ms
+        4hop_anon_all_ends         31.59        6        4      1      1      0     26.15      5.44     10.23     93.0    4.7
+        4hop_anon_all_ends+chain     29.22        1        0      1      1      0     27.93      1.29      1.10     79.6    2.2
+            chains=1 peerCalls=16 coordRPC=1 edgesRead=484
+        4hop_anon_all_ends+oneway     22.05       26        0      1      1      0     20.52      1.53      1.09     87.8    2.2
+            chains=1 peerCalls=16 coordRPC=26 edgesRead=326
+            fan-in: deliveries=25 acks=1 (4%) peakInFlight=2 ledgerBusy=0.14ms
+        4hop_edge_property         29.48        4        1      2      1      0     28.91      0.57      9.29      6.6    5.2
+        4hop_edge_property+chain     18.14        1        0      1      1      0     17.95      0.19      1.09      2.0    2.2
+            chains=1 peerCalls=0 coordRPC=1 edgesRead=4
+        4hop_edge_property+oneway     16.52        6        0      1      1      0     16.31      0.22      1.09      3.2    2.2
+            chains=1 peerCalls=1 coordRPC=6 edgesRead=37
+            fan-in: deliveries=5 acks=0 (0%) peakInFlight=1 ledgerBusy=0.01ms
+        4hop_vertex_property       18.12        4        1      1      2      0     17.85      0.27      3.19      1.2    3.2
+        4hop_vertex_property+chain     15.60        1        0      1      1      0     15.45      0.16      1.09      1.2    2.2
+            chains=1 peerCalls=2 coordRPC=1 edgesRead=6
+        4hop_vertex_property+oneway     15.60        4        0      1      1      0     15.44      0.15      1.09      2.2    2.2
+            chains=1 peerCalls=1 coordRPC=4 edgesRead=3
+            fan-in: deliveries=3 acks=0 (0%) peakInFlight=1 ledgerBusy=0.01ms
+        4hop_edge_property_path     29.69        4        1      2      1      0     29.06      0.62      9.35      6.6    5.2
+        4hop_edge_property_path+chain     26.58        1        0      1      1      0     26.27      0.31      4.62      2.0    3.7
+            chains=1 peerCalls=0 coordRPC=1 edgesRead=4
+        4hop_edge_property_path+oneway     24.60        2        0      1      1      0     24.35      0.24      4.58      3.2    3.7
+            chains=1 peerCalls=0 coordRPC=2 edgesRead=4
+            fan-in: deliveries=1 acks=0 (0%) peakInFlight=1 ledgerBusy=0.00ms
+        varlen_2to3                21.64        5        3      1      1      0     20.25      1.39      8.02     31.0    3.7
+        varlen_2to3+chain          21.62        1        0      1      1      0     20.87      0.75      1.09     22.1    2.2
+            chains=1 peerCalls=5 coordRPC=1 edgesRead=101
+        varlen_2to3+oneway         17.50       10        0      1      1      0     16.74      0.76      1.08     24.9    2.2
+            chains=1 peerCalls=5 coordRPC=10 edgesRead=92
+            fan-in: deliveries=9 acks=0 (0%) peakInFlight=2 ledgerBusy=0.03ms
+        varlen_1to4                31.75        6        4      1      1      0     26.64      5.11     10.37    112.5    4.7
+        varlen_1to4+chain          31.78        1        0      1      1      0     28.36      3.43      1.12     79.6    2.2
+            chains=1 peerCalls=16 coordRPC=1 edgesRead=484
+        varlen_1to4+oneway         24.37       26        0      1      1      0     20.88      3.49      1.10     87.7    2.2
+            chains=1 peerCalls=16 coordRPC=26 edgesRead=326
+            fan-in: deliveries=25 acks=1 (4%) peakInFlight=2 ledgerBusy=0.09ms
+        varlen_2to4_edge_property     54.30        9        4      4      1      0     47.81      6.49     18.08    112.5    7.7
+        varlen_2to4_edge_property+chain     26.88        1        0      1      1      0     26.62      0.25      4.87      2.0    3.8
+            chains=1 peerCalls=0 coordRPC=1 edgesRead=4
+        varlen_2to4_edge_property+oneway     25.32        2        0      1      1      0     25.04      0.27      4.91      3.2    3.8
+            chains=1 peerCalls=0 coordRPC=2 edgesRead=4
+            fan-in: deliveries=1 acks=0 (0%) peakInFlight=1 ledgerBusy=0.00ms
+        reach_lane                  9.66        3        1      1      1      0      9.54      0.12      1.42      0.1    1.8
+        reach_lane+chain            9.63        0        1      1      1      0      9.51      0.12      1.42      0.1    1.8
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        reach_lane+oneway          12.33        2        0      1      1      0     12.22      0.12      1.10      0.4    1.8
+            chains=1 peerCalls=0 coordRPC=2 edgesRead=0
+            fan-in: deliveries=1 acks=0 (0%) peakInFlight=1 ledgerBusy=0.00ms
+        reach_lane_min3             9.64        3        1      1      1      0      9.53      0.11      1.42      0.1    1.8
+        reach_lane_min3+chain       9.59        0        1      1      1      0      9.49      0.11      1.42      0.1    1.8
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        reach_lane_min3+oneway     12.46        2        0      1      1      0     12.33      0.13      1.10      0.4    1.8
+            chains=1 peerCalls=0 coordRPC=2 edgesRead=0
+            fan-in: deliveries=1 acks=0 (0%) peakInFlight=1 ledgerBusy=0.00ms
+        reach_lane_path             9.66        3        1      1      1      0      9.54      0.12      1.42      0.1    1.8
+        reach_lane_path+chain       9.59        0        1      1      1      0      9.48      0.11      1.43      0.1    1.8
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        reach_lane_path+oneway     12.33        2        0      1      1      0     12.20      0.13      1.10      0.4    1.8
+            chains=1 peerCalls=0 coordRPC=2 edgesRead=0
+            fan-in: deliveries=1 acks=0 (0%) peakInFlight=1 ledgerBusy=0.00ms
+        3hop_named_path            21.80        5        3      1      1      0     20.10      1.70      7.98     29.4    3.7
+        3hop_named_path+chain      22.16        1        0      1      1      0     21.14      1.02      1.09     22.1    2.2
+            chains=1 peerCalls=5 coordRPC=1 edgesRead=101
+        3hop_named_path+oneway     18.17       10        0      1      1      0     17.04      1.14      1.09     24.9    2.2
+            chains=1 peerCalls=5 coordRPC=10 edgesRead=92
+            fan-in: deliveries=9 acks=0 (0%) peakInFlight=2 ledgerBusy=0.04ms
+        4hop_named_path            33.24        6        4      1      1      0     26.06      7.18     10.28     93.0    4.7
+        4hop_named_path+chain      33.79        1        0      1      1      0     28.61      5.17      1.12     79.6    2.2
+            chains=1 peerCalls=16 coordRPC=1 edgesRead=484
+        4hop_named_path+oneway     27.43       26        0      1      1      0     21.06      6.37      1.10     87.8    2.2
+            chains=1 peerCalls=16 coordRPC=26 edgesRead=326
+            fan-in: deliveries=25 acks=1 (4%) peakInFlight=1 ledgerBusy=0.10ms
+        3hop_typed_all_ends        14.67        4        2      1      1      0     14.48      0.19      5.51      1.2    2.7
+        3hop_typed_all_ends+chain     15.07        1        0      1      1      0     14.95      0.13      1.09      0.4    2.2
+            chains=1 peerCalls=1 coordRPC=1 edgesRead=3
+        3hop_typed_all_ends+oneway     15.24        5        0      1      1      0     15.10      0.14      1.10      1.3    2.2
+            chains=1 peerCalls=2 coordRPC=5 edgesRead=6
+            fan-in: deliveries=4 acks=3 (75%) peakInFlight=2 ledgerBusy=0.01ms
+        4hop_typed_all_ends        14.68        4        2      1      1      0     14.49      0.19      5.51      1.2    2.7
+        4hop_typed_all_ends+chain     15.09        1        0      1      1      0     14.97      0.12      1.09      0.4    2.2
+            chains=1 peerCalls=1 coordRPC=1 edgesRead=3
+        4hop_typed_all_ends+oneway     15.06        5        0      1      1      0     14.94      0.13      1.10      1.3    2.2
+            chains=1 peerCalls=2 coordRPC=5 edgesRead=6
+            fan-in: deliveries=4 acks=3 (75%) peakInFlight=2 ledgerBusy=0.01ms
+        varlen_1..4_distinct       33.75        6        4      1      1      0     26.32      7.43     10.19    112.5    4.7
+        varlen_1..4_distinct+chain     32.93        1        0      1      1      0     28.36      4.58      1.13     79.6    2.2
+            chains=1 peerCalls=16 coordRPC=1 edgesRead=484
+        varlen_1..4_distinct+oneway     25.87       26        0      1      1      0     20.95      4.93      1.10     87.9    2.2
+            chains=1 peerCalls=16 coordRPC=26 edgesRead=326
+            fan-in: deliveries=25 acks=1 (4%) peakInFlight=2 ledgerBusy=0.11ms
+        all_shortest               65.00        8        4      2      2      0     61.92      3.07     21.61     91.9    8.6
+        all_shortest+chain         64.28        0        4      2      2      0     61.37      2.91     21.30     91.9    8.6
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        all_shortest+oneway        64.77        0        4      2      2      0     61.62      3.15     21.36     91.9    8.6
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        aggregate_only             73.29        3        0      2      1      0     62.62     10.67     11.06      0.0    3.0
+        aggregate_only+chain       72.69        0        0      2      1      0     61.35     11.34     10.67      0.0    3.0
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        aggregate_only+oneway      73.27        0        0      2      1      0     62.56     10.71     11.17      0.0    3.0
+            chains=0 peerCalls=0 coordRPC=0 edgesRead=0
+        
+--- PASS: TestBarrierBreakdown (62.96s)
+    --- PASS: TestBarrierBreakdown/nodes=1 (5.86s)
+    --- PASS: TestBarrierBreakdown/nodes=3 (57.10s)
+PASS
+ok  	github.com/spaceqraft/veg/cmd/vitaledge	62.985s
